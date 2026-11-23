@@ -5,8 +5,15 @@
     <link>https://freenav.net</link>
     <description>精选 128 款真正免费、开源的软件，覆盖 11 大场景，附 5 个差异化专题对比表与测评。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://freenav.net/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>一份投稿是怎么被审核的：FreeNav 的收录标准与决策过程</title>
+      <link>https://freenav.net/articles/2026-11-23-how-we-review-submissions.html</link>
+      <guid isPermaLink="true">https://freenav.net/articles/2026-11-23-how-we-review-submissions.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>从核实官网、备案、下载链接，到区分开源与免费、识别集中投放的软文，把一套可复核的收录标准完整公开。</description>
+    </item>
     <item>
       <title>没网也能干活：一份真正的离线优先软件清单</title>
       <link>https://freenav.net/articles/2026-11-19-offline-first.html</link>

@@ -28,6 +28,23 @@
 .cl-foot-note { max-width: 820px; margin-top: 12px; font-size: 13px; color: var(--faint); line-height: 1.8; }
 .cl-foot-note a { color: var(--accent); }
 
+/* 收录动态 · 投稿台账 */
+.sub-log { max-width: 820px; margin: 8px 0 32px; }
+.sub-log-title { font-size: 20px; margin: 0 0 8px; color: var(--text); font-weight: 600; }
+.sub-log-note, .sub-log-foot { font-size: 13px; color: var(--faint); line-height: 1.8; margin: 0 0 14px; }
+.sub-log-note a, .sub-log-foot a { color: var(--accent); }
+.sub-log-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.sub-log-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+.sub-log-table th, .sub-log-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.sub-log-table th { color: var(--muted); font-weight: 600; background: var(--bg); white-space: nowrap; }
+.sub-log-table td { color: var(--muted); }
+.sub-log-table td:nth-child(2) { color: var(--text); font-weight: 500; white-space: nowrap; }
+.sub-log-table tr:last-child td { border-bottom: none; }
+.sub-log-table a { color: var(--accent); }
+.sub-state { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.state-review { color: var(--warn); border: 1px solid var(--warn); }
+.state-live { color: var(--success); border: 1px solid var(--success); }
+
 @media (max-width: 640px) {
   .changelog-main { padding-top: 44px; }
   .changelog-main .submit-hero h1 { font-size: 26px; }

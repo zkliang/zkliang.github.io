@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>一份投稿是怎么被审核的：FreeNav 的收录标准与决策过程 · FreeNav 专栏</title>
+  <meta name="description" content="收到工具投稿后，FreeNav 到底怎么审核？从核实官网、备案、下载链接，到区分开源与免费、识别集中投放的软文，把一套可复核的收录标准完整公开。" />
+  <link rel="canonical" href="https://freenav.net/articles/2026-11-23-how-we-review-submissions.html" />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FreeNav" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="一份投稿是怎么被审核的：FreeNav 的收录标准与决策过程" />
+  <meta property="og:description" content="从核实官网、备案、下载链接，到区分开源与免费、识别集中投放的软文，把一套可复核的收录标准完整公开。" />
+  <meta property="og:url" content="https://freenav.net/articles/2026-11-23-how-we-review-submissions.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://freenav.net/og-blog.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/css/style.min.css" />
+  <link rel="stylesheet" href="../assets/css/widgets.css" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">◆</span><span class="brand-name">FreeNav</span><span class="brand-sub">免费软件导航</span></a>
+      <nav class="top-nav">
+        <a href="/#categories">全部分类</a>
+        <a href="/#columns">细分专题</a>
+        <a href="/tools.html">全部工具</a>
+        <a href="/picker.html">场景选型</a>
+        <a href="/blog.html" class="active nav-cta">专栏</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="blog-main" id="top">
+    <article class="container post">
+      <p class="post-kicker">站点运营 · 收录标准</p>
+      <h1 class="post-title">一份投稿是怎么被审核的：FreeNav 的收录标准与决策过程</h1>
+      <p class="post-meta">2026-11-23 · 约 12 分钟阅读</p>
+
+      <div class="post-body">
+        <p>最近收到一封投稿信：一款免费安卓自动化工具，申请收录。对方写得认真——工具名、官网、标签、一句话简介、备案号、图标来源都列齐了。这类来信其实是一个信号：<strong>有人愿意花时间给这座站写信，说明它还活着、还有人看见。</strong></p>
+        <p>但我不会把投稿原文直接贴进数据库。投稿是未经核实的第三方陈述，把它变成网站上的一条事实，中间隔着好几道核验。这篇就把这套流程完整摊开——它既是我们的标准，也欢迎你拿它来监督我们。</p>
+
+        <h2>一、为什么"照抄投稿"是最省事也最危险的做法</h2>
+        <p>导航站最常见的失信方式，就是把厂商自我宣传原封不动搬上站：官网说"完全免费"，就标"完全免费"；软文说"行业第一"，就写"行业第一"。一旦产品改了收费策略、或者宣传本来就有水分，站点跟着一起失真。</p>
+        <p>所以 FreeNav 的基本立场是：<strong>投稿只是一个线索，不是证据。</strong>每一条要上线的信息，都得由我们自己重新验证一遍；验证不了的，就在文案里如实留出余地，而不是替对方把话说满。</p>
+
+        <h2>二、六步核验：从一封邮件到一条可上线的数据</h2>
+        <p>这次的审核过程，正好可以拆成六个可复核的步骤：</p>
+
+        <h3>① 核实官网是否真实存在、内容是否对得上</h3>
+        <p>先访问投稿给出的官网，逐项比对功能描述。这一步看似简单，却能拦掉大批问题：域名打不开、描述的功能页面上根本找不到、下载按钮指向第三方网盘或来路不明的安装包。只有官网实际写到的能力，才会进入我们的词条文案。</p>
+
+        <h3>② 查备案与主体，但如实标注核验边界</h3>
+        <p>官网底部展示的 ICP 备案号，我们会记下来，并看它和投稿提供的是否一致、主体公司是否合理。<strong>关键是要分清"官网展示了什么"和"我们独立核验到了什么"。</strong>工信部备案系统需要人工验证码，无法自动查询时，我们就只写"官网展示该备案号、未经工信部系统独立核验"——把证据等级讲清楚，而不是假装已经查过。</p>
+
+        <h3>③ 验证下载链接是否真的可用</h3>
+        <p>工具站的命门是链接。我们会实际请求下载地址，看是否返回正确类型与合理大小，而不是只看页面上有没有按钮。一个失效的安装包链接，比不收录更伤用户。</p>
+
+        <h3>④ 区分"开源"和"免费"，这是两件事</h3>
+        <p>这是最容易被混淆、也最容易伤到站点可信度的一点。很多产品把代码仓库公开出来，用于文档和发现问题，但主程序是闭源分发——这种只能标"免费"，不能标"开源"。我们会去看仓库的许可证说明：有没有明确的开源协议、代码是不是产品本体。<strong>开源是对用户权利的承诺，不能含糊。</strong></p>
+
+        <h3>⑤ 核对收费口径，拒绝绝对化承诺</h3>
+        <p>投稿里常见"完全免费、无任何付费方案"这类说法。我们会看官网有没有定价页、会员页，同时保持谨慎：没有看到付费页，不等于永远不会有；"当前未发现付费方案"是能证实的表述，"永久完全免费"则不是。文案里我们只写能证实的部分，不替厂商做绝对担保。</p>
+
+        <h3>⑥ 识别集中投放的"第三方评测"</h3>
+        <p>搜索一个新产品时，往往会冒出一堆"深度评测"。如果这些文章措辞高度雷同、发布时间集中在几天内、结论清一色利好，那更像是集中投放的内容，而不是独立使用体验。<strong>这类材料我们不作为背书引用</strong>——它们可以帮你发现一个产品，但不能替我们下判断。</p>
+
+        <h2>三、审核之后：为什么我们给两个方案，而不是一个</h2>
+        <p>核验完成，接下来是决策。这次我们没有直接给"收 / 不收"的结论，而是给了两个方向：</p>
+        <p><strong>免费收录</strong>——进入正常分类、建立独立详情页、链接到官网。这是任何符合条件的免费 / 开源工具都能走的路，不看对方是否付费。</p>
+        <p><strong>有偿首页展示</strong>——属于商务合作范畴，带明确的"赞助"标识，与个人投稿完全分开。报价与档期按站点既定的 <a href="/business.html">商务合作</a> 流程协商，由主理人本人决定。</p>
+        <p>把两条路摆开，是为了守住一条底线：<strong>免费收录不因为对方不付钱就打折扣，付费合作也不因为付了钱就改变收录标准。</strong>两者互不干扰，用户看到的每一条"免费"标记都保持同一个含义。</p>
+
+        <h2>四、把过程本身变成内容</h2>
+        <p>这次审核最值得留下的，不只是一个工具词条，而是这套可复核的过程。所以我们把它写成了这篇文章——你看到的六步核验、证据等级、两个方案的边界，都是真实发生过的事。</p>
+        <p>这也是 FreeNav 接下来会坚持的做法：<strong>每一次收录，都尽量留下可追溯的记录。</strong>我们会在 <a href="/changelog.html">更新日志</a> 里增加"收录动态"，公开每份投稿的收到时间、处理状态和上线时间。它有两个作用：一是让站点活跃度看得见，二是给下一个投稿的人一个明确预期——你的来信会被认真处理，而且处理得有据可查。</p>
+
+        <h2>五、给投稿者的三条实在建议</h2>
+        <p>如果你想把自己的工具提交给 FreeNav，或者任何类似的导航站，这三条能让审核快很多：</p>
+        <p><strong>① 信息给全：</strong>工具名、官网、一句话简介、平台、授权方式、是否有付费方案。缺一项我们就得来回一封邮件确认。</p>
+        <p><strong>② 别用绝对化形容词：</strong>"永久免费""行业第一"这类话，审核时一律会打折处理。陈述事实比堆砌形容词有用得多。</p>
+        <p><strong>③ 接受如实标注：</strong>如果备案还没核验、如果只能标"免费"不能标"开源"，这不是贬低，而是对读者负责。一个愿意把边界讲清楚的站，才值得你把产品放上来。</p>
+
+        <h2>写在最后</h2>
+        <p>有人投稿，说明这座站被看见了；而怎么对待这份投稿，决定了它值不值得被继续看见。我们宁可慢一点、问得细一点，也不想让一条未经核实的信息，磨损掉用户对这个站的信任。</p>
+        <p>你也有一款符合免费 / 开源标准的工具？欢迎通过 <a href="/submit.html">提交页</a> 告诉我们，或直接 <a href="https://github.com/zkliang/zkliang.github.io/issues/new" target="_blank" rel="noopener noreferrer">在 GitHub 提 Issue</a>。审核标准就是上面这六步，对你公开，也对我们自己约束。更多工具可以在 <a href="/tools.html">全部工具</a> 里查看。</p>
+      </div>
+
+      <div class="share-bar">
+        <span class="share-label">📤 这篇有用？分享出去，帮更多人找到 FreeNav</span>
+        <div class="share-btns">
+          <button data-share="link" type="button">复制链接</button>
+          <button data-share="wechat" type="button">微信文案</button>
+          <button data-share="weibo" type="button">微博文案</button>
+          <button data-share="xiaohongshu" type="button">小红书/知乎文案</button>
+          <button data-share="headline" type="button">头条/B站文案</button>
+          <button data-share="native" type="button">系统分享</button>
+        </div>
+        <p class="share-tip">复制的文案已按平台适配：严格平台（小红书 / 知乎 / 头条 / B站）用纯文字带出「FreeNav（freenav.net）」做品牌记忆、不含外链与返佣话术；公众号 / 微博可带文章链接直接回流。</p>
+      </div>
+
+      <div class="post-end">
+        <p class="post-end-title">发现错漏，或有想看的专题？</p>
+        <div class="post-end-actions">
+          <a class="post-end-btn" href="https://github.com/zkliang/zkliang.github.io/issues/new" target="_blank" rel="noopener noreferrer">去 GitHub 提 Issue</a>
+          <a class="post-end-btn ghost" href="/submit.html">提交工具 / 纠错</a>
+        </div>
+        <p class="post-end-note">本站不追踪你；投稿与纠错均不要求注册。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <p class="footer-brand">◆ FreeNav</p>
+        <p class="footer-note">精选免费 / 开源软件导航。内容灵感与清单来源：<a href="https://fmhy.net/" target="_blank" rel="noopener noreferrer">fmhy.net</a>（Free Media Heck Yeah）。</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">链接</p>
+        <p><a href="/">首页</a></p>
+        <p><a href="/tools.html">全部工具</a></p>
+        <p><a href="/blog.html">专栏</a></p>
+        <p><a href="/picker.html">场景选型</a></p>
+        <p><a href="/submit.html">提交工具 / 纠错</a></p>
+        <p><a href="/privacy.html">隐私政策</a></p>
+        <p><a href="/disclaimer.html">免责声明</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> FreeNav · 免费与开源软件导航</span></div>
+  </footer>
+
+  <script>document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());</script>
+  <script defer src="../assets/js/theme.min.js"></script>
+  <script defer src="../assets/js/sw-register.js"></script>
+  <script defer src="../assets/js/pwa-install.min.js"></script>
+  <script defer src="../assets/js/share.min.js"></script>
+  <script async src="https://cn.vercount.one/js"></script>
+</body>
+</html>
