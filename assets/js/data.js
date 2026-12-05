@@ -81,7 +81,7 @@ window.FREENAV_SOFTWARE = [
   // ───────── 影音播放 ─────────
   { id: "vlc", name: "VLC", cat: "media", desc: "万能播放器，几乎通吃所有格式，无广告无间谍。", url: "https://www.videolan.org/vlc/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["播放器", "万能"] },
   { id: "mpv", name: "MPV", cat: "media", desc: "极简高性能播放器，快捷键党与二次开发首选。", url: "https://mpv.io/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["播放器", "轻量"] },
-  { id: "potplayer", name: "PotPlayer", cat: "media", desc: "轻量强大的 Windows 播放器，解码与字幕体验佳。", url: "https://potplayer.daum.net/", pricing: "免费", platforms: ["Win"], tags: ["播放器", "字幕"] },
+  { id: "potplayer", name: "PotPlayer", cat: "media", desc: "轻量强大的 Windows 播放器，解码与字幕体验佳。", url: "https://potplayer.tv/", pricing: "免费", platforms: ["Win"], tags: ["播放器", "字幕"] },
   { id: "foobar2000", name: "foobar2000", cat: "media", desc: "高保真音乐播放器，音质与自定义界面临界点。", url: "https://www.foobar2000.org/", pricing: "免费", platforms: ["Win", "Android"], tags: ["音乐", "高保真"] },
   { id: "jellyfin", name: "Jellyfin", cat: "media", desc: "开源私人影音库，自建 Netflix，无订阅无限制。", url: "https://jellyfin.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS", "自托管"], tags: ["影音库", "自托管"] },
   { id: "kodi", name: "Kodi", cat: "media", desc: "家庭影院中心，统一管理电影音乐、支持插件。", url: "https://kodi.tv/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["家庭影院", "媒体中心"] },
