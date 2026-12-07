@@ -81,4 +81,4 @@ Inspired by and referencing [fmhy.net](https://fmhy.net/) (Free Media Heck Yeah)
 
 ## 中文简介 🇨🇳
 
-FreeNav 是一个**人工精选、深度测评**的免费 / 开源软件导航站：收录 **128 款**免费开源软件，覆盖 **11 大使用场景**，提供对比表与实测测评帮你做决定。**无追踪、纯静态、MIT 开源**，中文站 [freenav.net](https://freenav.net/)，英文版 [freenav.net/en](https://freenav.net/en/)。欢迎提 Issue 推荐软件或投稿专栏。
+FreeNav 是一个**人工精选、深度测评**的免费 / 开源软件导航站：收录 **129 款**免费开源软件，覆盖 **11 大使用场景**，提供对比表与实测测评帮你做决定。**无追踪、纯静态、MIT 开源**，中文站 [freenav.net](https://freenav.net/)，英文版 [freenav.net/en](https://freenav.net/en/)。欢迎提 Issue 推荐软件或投稿专栏。

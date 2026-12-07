@@ -96,6 +96,7 @@ window.FREENAV_LICENSES = {
   veracrypt: "Apache-2.0",
   gnupg: "GPL-3.0",
   privacybadger: "GPL-3.0",
+  ipcomcc: "闭源免费",
   // 学习 & 教育
   anki: "AGPL-3.0",
   zotero: "AGPL-3.0",

@@ -156,6 +156,7 @@ window.FREENAV_SOFTWARE = [
   { id: "veracrypt", name: "VeraCrypt", cat: "security", desc: "开源磁盘加密，创建加密卷隐藏敏感数据。", url: "https://www.veracrypt.fr/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["加密", "磁盘"] },
   { id: "gnupg", name: "GnuPG", cat: "security", desc: "命令行加密与签名，邮件/文件验证基石。", url: "https://gnupg.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["加密", "签名"] },
   { id: "privacybadger", name: "Privacy Badger", cat: "security", desc: "EFF 出品的反追踪插件，自动学习屏蔽跟踪器。", url: "https://privacybadger.org/", pricing: "开源", platforms: ["Web"], tags: ["反追踪", "插件"] },
+  { id: "ipcomcc", name: "IPCOM.CC", cat: "security", desc: "IP 查询与检测工具，识别 VPN、代理、Tor 与机房 IP，附纯净度参考。", url: "https://ipcom.cc/", pricing: "免费", platforms: ["Web"], tags: ["IP查询", "隐私检测", "网络工具"] },
 
   // ───────── 学习资源 ─────────
   { id: "anki", name: "Anki", cat: "study", desc: "间隔重复记忆卡，背单词/备考神器，开源同步。", url: "https://apps.ankiweb.net/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["记忆卡", "备考"] },
