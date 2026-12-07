@@ -106,6 +106,7 @@ window.FREENAV_LICENSES = {
   openstax: "CC-BY-4.0",
   standardebooks: "公版",
   coursera: "闭源免费",
+  sidehustlecheck: "闭源免费",
   // 移动 & 安卓
   fdroid: "GPL-3.0",
   aurora: "GPL-3.0",

@@ -167,6 +167,7 @@ window.FREENAV_SOFTWARE = [
   { id: "openstax", name: "OpenStax", cat: "study", desc: "免费开源教材，大学课程教科书可下载。", url: "https://openstax.org/", pricing: "免费", platforms: ["Web"], tags: ["教材", "大学"] },
   { id: "standardebooks", name: "Standard Ebooks", cat: "study", desc: "精排公版书，排版考究、EPUB 干净。", url: "https://standardebooks.org/", pricing: "免费", platforms: ["Web"], tags: ["电子书", "精排"] },
   { id: "coursera", name: "Coursera", cat: "study", desc: "名校公开课平台，大量免费旁听课程。", url: "https://www.coursera.org/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["公开课", "名校"] },
+  { id: "sidehustlecheck", name: "精选副业", cat: "study", desc: "五道题的副业方向测评，按时间、预算与能力给出三个可验证方向。", url: "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/", pricing: "免费", platforms: ["Web"], tags: ["副业", "测评", "决策"] },
 
   // ───────── 移动应用 ─────────
   { id: "fdroid", name: "F-Droid", cat: "mobile", desc: "开源安卓应用商店，无追踪、可验证构建。", url: "https://f-droid.org/", pricing: "开源", platforms: ["Android"], tags: ["应用商店", "开源"] },
