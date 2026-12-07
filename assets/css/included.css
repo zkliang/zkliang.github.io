@@ -1,0 +1,70 @@
+/* FreeNav · 收录公告专栏 */
+.inc-main { padding-top: 64px; padding-bottom: 80px; min-height: 60vh; }
+.inc-main .submit-hero h1 { font-size: 32px; }
+.inc-main .submit-hero .pk-lead { margin-bottom: 36px; }
+.inc-main .submit-hero a { color: var(--accent); }
+
+.inc-section { max-width: 860px; margin: 0 0 44px; }
+.inc-section-title { font-size: 20px; font-weight: 600; color: var(--text); margin: 0 0 6px; }
+.inc-section-note { font-size: 13px; color: var(--faint); line-height: 1.8; margin: 0 0 18px; }
+
+/* 收录名单 */
+.inc-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  scroll-margin-top: 90px;
+}
+.inc-item:target { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.inc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.inc-name { font-size: 17px; font-weight: 600; color: var(--text); margin: 0; }
+.inc-meta { font-size: 12px; color: var(--faint); font-family: var(--font-mono); }
+.inc-note { font-size: 13.5px; color: var(--muted); line-height: 1.8; margin: 0 0 12px; }
+.inc-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.inc-btn {
+  display: inline-block; font-size: 13px; padding: 7px 14px; border-radius: 8px;
+  border: 1px solid var(--border-strong); color: var(--text); background: transparent;
+  text-decoration: none; cursor: pointer; font-family: inherit;
+}
+.inc-btn:hover { border-color: var(--accent); color: var(--accent); }
+.inc-btn.is-primary { border-color: var(--accent); color: var(--accent); }
+.inc-anchor { font-size: 12px; color: var(--faint); font-family: var(--font-mono); }
+.inc-anchor:hover { color: var(--accent); }
+
+/* 徽章 */
+.inc-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.inc-badge-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; background: var(--surface); }
+.inc-badge-card.dark { background: #0b1220; border-color: #1c2b40; }
+.inc-badge-card img { max-width: 220px; width: 100%; height: auto; }
+.inc-badge-label { font-size: 12px; color: var(--faint); margin: 10px 0 0; }
+.inc-badge-card.dark .inc-badge-label { color: #7c93ab; }
+
+/* 代码块 */
+.inc-code {
+  position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; overflow-x: auto; margin: 0 0 14px;
+}
+.inc-code pre { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); line-height: 1.7; white-space: pre; }
+.inc-code .inc-btn { position: absolute; top: 10px; right: 10px; font-size: 11.5px; padding: 5px 10px; background: var(--surface); }
+
+/* 规则列表 */
+.inc-rules { margin: 0; padding-left: 20px; }
+.inc-rules li { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 6px; }
+.inc-rules a { color: var(--accent); }
+.inc-rules strong { color: var(--text); font-weight: 600; }
+
+.inc-note-box {
+  border: 1px dashed var(--border-strong); border-radius: var(--radius);
+  padding: 14px 16px; font-size: 13px; color: var(--muted); line-height: 1.8;
+}
+.inc-note-box a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .inc-main { padding-top: 44px; }
+  .inc-main .submit-hero h1 { font-size: 26px; }
+  .inc-item { padding: 15px 16px; }
+  .inc-code { padding: 12px 12px 44px; }
+  .inc-code .inc-btn { top: auto; bottom: 10px; right: 10px; }
+}
