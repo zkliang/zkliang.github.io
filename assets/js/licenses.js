@@ -87,6 +87,7 @@ window.FREENAV_LICENSES = {
   sdwebui: "AGPL-3.0",
   pinokio: "闭源免费",
   localai: "MIT",
+  anymodelbot: "MIT",
   // 安全 & 隐私
   signal: "AGPL-3.0",
   protonmail: "闭源免费",
@@ -107,6 +108,7 @@ window.FREENAV_LICENSES = {
   standardebooks: "公版",
   coursera: "闭源免费",
   sidehustlecheck: "闭源免费",
+  baifenjiakao: "闭源免费",
   // 移动 & 安卓
   fdroid: "GPL-3.0",
   aurora: "GPL-3.0",

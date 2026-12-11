@@ -114,6 +114,7 @@ window.FREENAV_SOFTWARE = [
   { id: "sdwebui", name: "Stable Diffusion WebUI", cat: "ai", desc: "最流行的本地文生图界面（AUTOMATIC1111）。", url: "https://github.com/AUTOMATIC1111/stable-diffusion-webui", pricing: "开源", platforms: ["Win", "Linux"], tags: ["文生图", "本地"] },
   { id: "pinokio", name: "Pinokio", cat: "ai", desc: "一键安装 AI 应用商店，ComfyUI/模型自动配环境。", url: "https://pinokio.computer/", pricing: "免费", platforms: ["Win", "Mac", "Linux"], tags: ["AI商店", "一键"] },
   { id: "localai", name: "LocalAI", cat: "ai", desc: "自托管 OpenAI 兼容推理服务，消费级硬件跑大模型。", url: "https://localai.io/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "自托管"], tags: ["推理", "API"] },
+  { id: "anymodelbot", name: "AnyModelBot", cat: "ai", desc: "开源桌面 AI 智能体，每个机器人有自己的模型、人设与记忆，可接入微信、飞书。", url: "https://anymodel.bot/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["AI智能体", "本地", "多模型"] },
   // ───────── 国产 AI（云端 SaaS）─────────
 { id: "doubao", name: "豆包", cat: "aichina", desc: "字节跳动出品，国民级 AI 助手，聊天、写作、识图全能，免费可用。", url: "https://www.doubao.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "字节", "聊天"] },
 { id: "qwen", name: "通义千问", cat: "aichina", desc: "阿里通义系列大模型，企业办公与长文本处理强，开源权重可自部署。", url: "https://tongyi.aliyun.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "阿里", "长文本"] },
@@ -168,6 +169,7 @@ window.FREENAV_SOFTWARE = [
   { id: "standardebooks", name: "Standard Ebooks", cat: "study", desc: "精排公版书，排版考究、EPUB 干净。", url: "https://standardebooks.org/", pricing: "免费", platforms: ["Web"], tags: ["电子书", "精排"] },
   { id: "coursera", name: "Coursera", cat: "study", desc: "名校公开课平台，大量免费旁听课程。", url: "https://www.coursera.org/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["公开课", "名校"] },
   { id: "sidehustlecheck", name: "精选副业", cat: "study", desc: "五道题的副业方向测评，按时间、预算与能力给出三个可验证方向。", url: "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/", pricing: "免费", platforms: ["Web"], tags: ["副业", "测评", "决策"] },
+  { id: "baifenjiakao", name: "百分驾考 PC版", cat: "study", desc: "Windows 桌面驾考题库，科目一、科目四专项练习与 100 题模拟考试。", url: "https://www.1jiakao.cn/pc/", pricing: "免费", platforms: ["Win"], tags: ["驾考", "题库", "模拟考试"] },
 
   // ───────── 移动应用 ─────────
   { id: "fdroid", name: "F-Droid", cat: "mobile", desc: "开源安卓应用商店，无追踪、可验证构建。", url: "https://f-droid.org/", pricing: "开源", platforms: ["Android"], tags: ["应用商店", "开源"] },
