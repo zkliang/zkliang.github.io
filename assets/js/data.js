@@ -40,6 +40,8 @@ window.FREENAV_SOFTWARE = [
   { id: "bleachbit", name: "BleachBit", cat: "system", desc: "系统清理与隐私擦除，释放空间、清除使用痕迹。", url: "https://www.bleachbit.org/", pricing: "开源", platforms: ["Win", "Linux"], tags: ["清理", "隐私"] },
   { id: "localsend", name: "LocalSend", cat: "system", desc: "局域网跨平台文件互传，无需联网、无需账号，替代 AirDrop。", url: "https://localsend.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["文件互传", "局域网"] },
   { id: "flowlauncher", name: "Flow Launcher", cat: "system", desc: "类 Alfred 的快捷启动器，搜文件、计算、查词一键直达。", url: "https://flowlauncher.com/", pricing: "开源", platforms: ["Win"], tags: ["启动器", "效率"] },
+  { id: "tweakydriver", name: "Tweaky Driver", cat: "system", desc: "Windows 驱动检查工具，先看设备与已装版本，再核对候选驱动的来源后下载。", url: "https://pctweaker.app/tweaky-driver/", pricing: "免费增值", platforms: ["Win"], tags: ["驱动", "Windows", "诊断"] },
+  { id: "pctweaker", name: "PC Tweaker", cat: "system", desc: "Windows 调优工具，逐项查看启动项与电源设置的作用，改动可撤销。", url: "https://pctweaker.app/", pricing: "免费", platforms: ["Win"], tags: ["系统优化", "启动项", "隐私"] },
 
   // ───────── 办公效率 ─────────
   { id: "libreoffice", name: "LibreOffice", cat: "office", desc: "完整开源办公套件，兼容 Word/Excel/PPT，永久免费无广告。", url: "https://www.libreoffice.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["办公", "替代Office"] },
@@ -52,6 +54,7 @@ window.FREENAV_SOFTWARE = [
   { id: "marktext", name: "MarkText", cat: "office", desc: "优雅的 Markdown 编辑器，实时预览、专注写作无干扰。", url: "https://marktext.app/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["Markdown", "写作"] },
   { id: "standardnotes", name: "Standard Notes", cat: "office", desc: "端到端加密笔记，简洁稳定，适合存敏感信息。", url: "https://standardnotes.com/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux", "Android", "iOS", "Web"], tags: ["笔记", "加密"] },
   { id: "stirlingpdf", name: "Stirling-PDF", cat: "office", desc: "自托管 PDF 工具箱，合并/拆分/转换/加水印一站搞定。", url: "https://github.com/Stirling-Tools/Stirling-PDF", pricing: "开源", platforms: ["Web", "自托管"], tags: ["PDF", "转换"] },
+  { id: "localconvert", name: "LocalConvert 批发报价工具", cat: "office", desc: "浏览器里的批发作价工具，按数量算起订量、运费、订金与尾款，可导出客户报价 PDF。", url: "https://localconvert.wantnote.com/quote", pricing: "免费", platforms: ["Web"], tags: ["报价", "批发", "MOQ"] },
 
   // ───────── 设计创作 ─────────
   { id: "gimp", name: "GIMP", cat: "design", desc: "开源版 Photoshop，修图、绘图、图层全支持。", url: "https://www.gimp.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["修图", "替代PS"] },

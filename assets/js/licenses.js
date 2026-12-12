@@ -19,6 +19,8 @@ window.FREENAV_LICENSES = {
   bleachbit: "GPL-3.0",
   localsend: "MIT",
   flowlauncher: "MIT",
+  tweakydriver: "闭源免费",
+  pctweaker: "闭源免费",
   // 办公 & 文档
   libreoffice: "MPL-2.0",
   onlyoffice: "AGPL-3.0",
@@ -30,6 +32,7 @@ window.FREENAV_LICENSES = {
   marktext: "MIT",
   standardnotes: "GPL-3.0",
   stirlingpdf: "MIT",
+  localconvert: "闭源免费",
   // 设计 & 创作
   gimp: "GPL-3.0",
   inkscape: "GPL-2.0+",
