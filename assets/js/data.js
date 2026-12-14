@@ -41,7 +41,7 @@ window.FREENAV_SOFTWARE = [
   { id: "localsend", name: "LocalSend", cat: "system", desc: "局域网跨平台文件互传，无需联网、无需账号，替代 AirDrop。", url: "https://localsend.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["文件互传", "局域网"] },
   { id: "flowlauncher", name: "Flow Launcher", cat: "system", desc: "类 Alfred 的快捷启动器，搜文件、计算、查词一键直达。", url: "https://flowlauncher.com/", pricing: "开源", platforms: ["Win"], tags: ["启动器", "效率"] },
   { id: "tweakydriver", name: "Tweaky Driver", cat: "system", desc: "Windows 驱动检查工具，先看设备与已装版本，再核对候选驱动的来源后下载。", url: "https://pctweaker.app/tweaky-driver/", pricing: "免费增值", platforms: ["Win"], tags: ["驱动", "Windows", "诊断"] },
-  { id: "pctweaker", name: "PC Tweaker", cat: "system", desc: "Windows 调优工具，逐项查看启动项与电源设置的作用，改动可撤销。", url: "https://pctweaker.app/", pricing: "免费", platforms: ["Win"], tags: ["系统优化", "启动项", "隐私"] },
+  { id: "pctweaker", name: "PC Tweaker", cat: "system", desc: "Windows 调优工具，逐项查看启动项与电源设置的作用，改动可撤销。", url: "https://pctweaker.app/", pricing: "免费增值", platforms: ["Win"], tags: ["系统优化", "启动项", "隐私"] },
 
   // ───────── 办公效率 ─────────
   { id: "libreoffice", name: "LibreOffice", cat: "office", desc: "完整开源办公套件，兼容 Word/Excel/PPT，永久免费无广告。", url: "https://www.libreoffice.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["办公", "替代Office"] },
