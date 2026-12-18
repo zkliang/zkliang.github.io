@@ -80,6 +80,7 @@ window.FREENAV_SOFTWARE = [
   { id: "tailscale", name: "Tailscale", cat: "dev", desc: "零配置内网穿透组网，把设备接入私有局域网。", url: "https://tailscale.com/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["内网穿透", "组网"] },
   { id: "warp", name: "Warp", cat: "dev", desc: "智能终端，命令补全与可分享块，Shell 体验升级。", url: "https://www.warp.dev/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux"], tags: ["终端", "效率"] },
   { id: "ohmyzsh", name: "Oh My Zsh", cat: "dev", desc: "Zsh 配置框架，主题插件让命令行好用又好看。", url: "https://ohmyz.sh/", pricing: "开源", platforms: ["Mac", "Linux"], tags: ["终端", "配置"] },
+  { id: "goldvmmanager", name: "Gold VM Manager", cat: "dev", desc: "把 Claude Code、Codex 等 AI 编码 agent 放进隔离虚拟机运行的管理器，支持多开与代理出口隔离。", url: "https://goldvmmanager.com/", pricing: "免费增值", platforms: ["Mac", "Win"], tags: ["虚拟机", "AI编程", "隔离"] },
 
   // ───────── 影音播放 ─────────
   { id: "vlc", name: "VLC", cat: "media", desc: "万能播放器，几乎通吃所有格式，无广告无间谍。", url: "https://www.videolan.org/vlc/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["播放器", "万能"] },
@@ -92,6 +93,7 @@ window.FREENAV_SOFTWARE = [
   { id: "musicbrainzpicard", name: "MusicBrainz Picard", cat: "media", desc: "音频元数据自动整理，给曲库批量洗标签。", url: "https://picard.musicbrainz.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["音乐", "整理"] },
   { id: "ffmpeg", name: "ffmpeg", cat: "media", desc: "命令行音视频瑞士军刀，转换/截取/录制的底层引擎。", url: "https://ffmpeg.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["音视频", "命令行"] },
   { id: "plex", name: "Plex", cat: "media", desc: "媒体服务器，远程串流你的影音库，免费版够用。", url: "https://www.plex.tv/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux", "Android", "iOS", "自托管"], tags: ["影音库", "串流"] },
+  { id: "doview", name: "DoView", cat: "media", desc: "免费本地漫画与图片阅读器，直接打开 ZIP/CBZ/RAR/7z，支持条漫竖滚与日漫双页。", url: "https://github.com/DoView1/DoView-release/releases", pricing: "免费", platforms: ["Win", "Mac", "Linux"], tags: ["漫画", "图片阅读", "阅读器"] },
 
   // ───────── 下载工具 ─────────
   { id: "qbittorrent", name: "qBittorrent", cat: "download", desc: "无广告开源 BT 客户端，搜索与做种稳定。", url: "https://www.qbittorrent.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["BT", "无广告"] },
@@ -161,6 +163,7 @@ window.FREENAV_SOFTWARE = [
   { id: "gnupg", name: "GnuPG", cat: "security", desc: "命令行加密与签名，邮件/文件验证基石。", url: "https://gnupg.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["加密", "签名"] },
   { id: "privacybadger", name: "Privacy Badger", cat: "security", desc: "EFF 出品的反追踪插件，自动学习屏蔽跟踪器。", url: "https://privacybadger.org/", pricing: "开源", platforms: ["Web"], tags: ["反追踪", "插件"] },
   { id: "ipcomcc", name: "IPCOM.CC", cat: "security", desc: "IP 查询与检测工具，识别 VPN、代理、Tor 与机房 IP，附纯净度参考。", url: "https://ipcom.cc/", pricing: "免费", platforms: ["Web"], tags: ["IP查询", "隐私检测", "网络工具"] },
+  { id: "solobox", name: "SoloBox", cat: "security", desc: "端侧加密的个人数字保险箱，重要文件与账号信息安全存储，可设失联交付与定时交付。", url: "https://www.soloboxapp.com/", pricing: "免费", platforms: ["Android", "iOS"], tags: ["数字遗产", "加密存储", "时间胶囊"] },
 
   // ───────── 学习资源 ─────────
   { id: "anki", name: "Anki", cat: "study", desc: "间隔重复记忆卡，背单词/备考神器，开源同步。", url: "https://apps.ankiweb.net/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["记忆卡", "备考"] },

@@ -56,6 +56,7 @@ window.FREENAV_LICENSES = {
   tailscale: "BSD-3-Clause",
   warp: "闭源免费",
   ohmyzsh: "MIT",
+  goldvmmanager: "源码公开（无许可证）",
   // 影音 & 媒体
   vlc: "GPL-2.0+",
   mpv: "GPL-2.0+",
@@ -67,6 +68,7 @@ window.FREENAV_LICENSES = {
   musicbrainzpicard: "GPL-2.0+",
   ffmpeg: "LGPL-2.1",
   plex: "闭源免费",
+  doview: "闭源免费",
   // 下载 & 传输
   qbittorrent: "GPL-2.0+",
   transmission: "GPL-2.0+",
@@ -101,6 +103,7 @@ window.FREENAV_LICENSES = {
   gnupg: "GPL-3.0",
   privacybadger: "GPL-3.0",
   ipcomcc: "闭源免费",
+  solobox: "闭源免费",
   // 学习 & 教育
   anki: "AGPL-3.0",
   zotero: "AGPL-3.0",
