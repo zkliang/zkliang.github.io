@@ -93,6 +93,7 @@ window.FREENAV_LICENSES = {
   pinokio: "闭源免费",
   localai: "MIT",
   anymodelbot: "MIT",
+  agentskills: "闭源免费",
   // 安全 & 隐私
   signal: "AGPL-3.0",
   protonmail: "闭源免费",

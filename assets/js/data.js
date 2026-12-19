@@ -120,6 +120,7 @@ window.FREENAV_SOFTWARE = [
   { id: "pinokio", name: "Pinokio", cat: "ai", desc: "一键安装 AI 应用商店，ComfyUI/模型自动配环境。", url: "https://pinokio.computer/", pricing: "免费", platforms: ["Win", "Mac", "Linux"], tags: ["AI商店", "一键"] },
   { id: "localai", name: "LocalAI", cat: "ai", desc: "自托管 OpenAI 兼容推理服务，消费级硬件跑大模型。", url: "https://localai.io/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "自托管"], tags: ["推理", "API"] },
   { id: "anymodelbot", name: "AnyModelBot", cat: "ai", desc: "开源桌面 AI 智能体，每个机器人有自己的模型、人设与记忆，可接入微信、飞书。", url: "https://anymodel.bot/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["AI智能体", "本地", "多模型"] },
+  { id: "agentskills", name: "Agent Skills", cat: "ai", desc: "免费 AI Agent 技能精选市场，从 63,000+ GitHub 技能中筛出约 1,000 个条目，另收 155 个开源 MCP Server。", url: "https://agent-skills.cc/", pricing: "免费", platforms: ["Web"], tags: ["Agent技能", "MCP", "目录"] },
   // ───────── 国产 AI（云端 SaaS）─────────
 { id: "doubao", name: "豆包", cat: "aichina", desc: "字节跳动出品，国民级 AI 助手，聊天、写作、识图全能，免费可用。", url: "https://www.doubao.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "字节", "聊天"] },
 { id: "qwen", name: "通义千问", cat: "aichina", desc: "阿里通义系列大模型，企业办公与长文本处理强，开源权重可自部署。", url: "https://tongyi.aliyun.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "阿里", "长文本"] },
