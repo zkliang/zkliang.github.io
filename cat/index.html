@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>张裕 · 长尾猫手帐本</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#14070a" />
+  <style>
+    :root { --c: #8c1d2f; --gold: #d8b36a; --cream: #fff8ee; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #4a101b, #14070a 72%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #fff; overflow: hidden;
+    }
+    .bg {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(216,179,106,.14), transparent 28%),
+        radial-gradient(circle at 80% 72%, rgba(140,29,47,.35), transparent 34%);
+    }
+    .card {
+      position: relative; width: min(92vw, 420px); padding: 26px 22px 18px;
+      border-radius: 28px; text-align: center; color: #2a1515;
+      background: linear-gradient(160deg, rgba(255,248,238,.98), rgba(255,240,220,.95));
+      border: 1px solid rgba(216,179,106,.65);
+      box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.6);
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 8px; border-radius: 22px;
+      border: 1px solid rgba(140,29,47,.12); pointer-events: none;
+    }
+    .avatar {
+      width: 148px; height: 148px; margin: 6px auto 10px; border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 34% 26%, #fff 0%, #f6e7d2 68%, #eedcc2 100%);
+      box-shadow: 0 16px 34px rgba(140,29,47,.2), inset 0 -8px 18px rgba(0,0,0,.07);
+      animation: float 3.4s ease-in-out infinite;
+    }
+    .avatar::after {
+      content: ""; position: absolute; inset: -9px; border-radius: 50%;
+      border: 2px dashed rgba(216,179,106,.75); animation: spin 18s linear infinite;
+    }
+    .avatar svg { width: 112px; height: 112px; display: block; }
+    .tail { transform-box: fill-box; transform-origin: 6% 92%; animation: wag 2.8s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes wag { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+    .name { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: var(--c); }
+    .message {
+      min-height: 106px; margin: 14px 0 8px; padding: 16px 14px; border-radius: 18px;
+      background: #fff; border: 1px dashed rgba(140,29,47,.28);
+      font-size: 17px; line-height: 1.65; display: flex; align-items: center; justify-content: center;
+    }
+    .message.pop { animation: pop .36s ease; }
+    @keyframes pop { 0% { transform: scale(.96); opacity: .55; } 100% { transform: scale(1); opacity: 1; } }
+    .meta { font-size: 12px; color: #8a6a5a; margin-bottom: 12px; min-height: 16px; }
+    button {
+      width: 100%; border: 0; border-radius: 999px; padding: 13px 16px;
+      background: linear-gradient(135deg, #8c1d2f, #b3263d); color: #fff;
+      font-size: 15px; font-weight: 700; letter-spacing: 1px;
+      box-shadow: 0 10px 24px rgba(140,29,47,.3); cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    .hint { margin-top: 13px; font-size: 14px; line-height: 1.5; color: #8c1d2f; }
+    .hint a { color: #8c1d2f; font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(140,29,47,.35); }
+    .footer { margin-top: 14px; font-size: 11px; letter-spacing: 2px; color: #a08472; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="card">
+    <div class="avatar" id="avatar">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:#8c1d2f">
+          <!-- 耳朵 -->
+          <path d="M40 33 L34 13 L54 24" />
+          <path d="M76 33 L82 13 L62 24" />
+          <!-- 头 -->
+          <circle cx="58" cy="55" r="26" />
+          <!-- 闭着的眼睛 -->
+          <path d="M45 53 q5 6 10 0" stroke-width="4" />
+          <path d="M61 53 q5 6 10 0" stroke-width="4" />
+          <!-- 鼻子与嘴 -->
+          <path d="M58 62 l-3.2 3 h6.4 z" fill="#8c1d2f" stroke="none" />
+          <path d="M58 65 v4" stroke-width="3.5" />
+          <!-- 胡须 -->
+          <path d="M33 58 h-9" stroke-width="3" />
+          <path d="M33 65 l-9 4" stroke-width="3" />
+          <path d="M83 58 h9" stroke-width="3" />
+          <path d="M83 65 l9 4" stroke-width="3" />
+          <!-- 长尾巴 -->
+          <path class="tail" d="M82 74 q24 8 25 -16 q1 -15 -13 -18" stroke-width="8" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="name" id="name">阿尾醒了</div>
+    <div class="message" id="message">正在伸懒腰…</div>
+    <div class="meta" id="meta"></div>
+    <button id="again">再碰一次（模拟）</button>
+    <div class="hint" id="hint"></div>
+    <div class="footer">张裕文创 · 长尾猫手帐本</div>
+  </main>
+
+  <script>
+    const SPOTS = {
+      cover: {
+        name: "阿尾醒了",
+        hint: "翻到内页书签，把手机贴上去，阿尾会趴到你笔边。",
+        next: "inside",
+        nextLabel: "去找内页的阿尾 →",
+        pool: [
+          "阿尾醒了。今日宜：把想喝的那一杯，先写进周末。",
+          "你碰醒我了。猫的规矩：先写三行，再开一瓶。",
+          "爪子按在纸上，就是这个意思——继续写。",
+          "今日宜：记一笔灵感，再记一笔想见的人。",
+          "阿尾提醒：酒要陈，字要慢慢写。",
+          "尾巴扫过这一页，今天的坏运气就算清干净了。",
+          "别急着合上。我刚把一句好运压在纸缝里。",
+          "手帐是新的，今天也是。写吧。",
+          "阿尾的隐藏技能：把拖延酿成陈酿。",
+          "今日忌：空着本子出门。宜：带一支笔。",
+          "你来了。我把今天的微醺额度往上调了一格。",
+          "写不下去的时候，就画一只猫。比如我，尾巴很长。",
+          "阿尾悄悄说：张裕的葡萄，比你的待办清单甜。",
+          "这一页归你，下一杯归我。",
+          "我趴在你的字旁边，替你守着。",
+          "阿尾醒了，好运也醒了。继续写。"
+        ]
+      },
+      inside: {
+        name: "阿尾趴在你笔上",
+        hint: "合上本子前，再贴一下封面，让它跟你说声早安。",
+        next: "cover",
+        nextLabel: "回到封面的阿尾 →",
+        pool: [
+          "今天只写一句：什么让你笑了一下？",
+          "写三件小事，都必须是今天真的发生过的。",
+          "这一页留给今天最想留住的那个画面。",
+          "给三个月后的自己写一句话，我替你看着。",
+          "今天有没有一件事，值得开一瓶？写下来。",
+          "记一笔：今天谁对你好了？名字要写清楚。",
+          "尾巴卷住笔尖——先写完，再改。修改是明天的事。",
+          "今天天气怎么样？写在右上角，像给这一天盖个章。",
+          "写下一个你想去的地方，越具体越好。",
+          "今天花得最值的一笔钱，是什么？",
+          "有没有一句别人随口说的话，你一直在想？抄下来。",
+          "今天你忍住了什么？这也值得记。",
+          "写一个你今天比昨天做得好的小地方。",
+          "睡前交给我：明天必须做的一件事，只写一件。",
+          "今天什么味道让你想起某个人？",
+          "这一页留白也可以。猫也常常什么都不做。"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const raw = (params.get("spot") || params.get("char") || "cover").toLowerCase();
+    const key = (raw === "inside" || raw === "linlin" || raw === "l") ? "inside" : "cover";
+    const s = SPOTS[key];
+
+    const nameEl = document.getElementById("name");
+    const messageEl = document.getElementById("message");
+    const metaEl = document.getElementById("meta");
+    const hintEl = document.getElementById("hint");
+    const againBtn = document.getElementById("again");
+
+    nameEl.textContent = s.name;
+    hintEl.innerHTML = `${s.hint} <a href="?spot=${s.next}">${s.nextLabel}</a>`;
+
+    const storageKey = `zy_cat_${key}_seen`;
+
+    function getSeen() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return [...new Set(arr.filter(n => Number.isInteger(n) && n >= 0 && n < s.pool.length))];
+      } catch (e) { return []; }
+    }
+
+    function setSeen(arr) {
+      try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    let seen = getSeen();
+
+    function draw() {
+      const total = s.pool.length;
+      let available = [];
+      for (let i = 0; i < total; i++) if (!seen.includes(i)) available.push(i);
+
+      let reset = false;
+      if (available.length === 0) {
+        seen = [];
+        reset = true;
+        available = Array.from({ length: total }, (_, i) => i);
+      }
+
+      const idx = available[Math.floor(Math.random() * available.length)];
+      seen.push(idx);
+      setSeen(seen);
+
+      messageEl.textContent = s.pool[idx];
+      messageEl.classList.remove("pop");
+      void messageEl.offsetWidth;
+      messageEl.classList.add("pop");
+
+      metaEl.textContent = reset
+        ? `这一轮抽完了，已重新洗牌 · 本轮第 1 / ${total} 条`
+        : `本地记忆：已抽 ${seen.length} / ${total} 条，不重复`;
+    }
+
+    againBtn.addEventListener("click", draw);
+    draw();
+  </script>
+</body>
+</html>
