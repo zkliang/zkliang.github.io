@@ -111,15 +111,50 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .quote {
-      min-height: 94px; margin: 6px 0 10px; padding: 15px 14px; border-radius: 18px;
-      background: #fff; border: 1px dashed rgba(122,36,20,.28);
-      font-size: 17px; line-height: 1.65; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      word-break: break-word;
+    /* ===== 语音框：上面语音条，下面逐字字幕 ===== */
+    .bubble {
+      position: relative; margin: 14px 0 10px; padding: 11px 13px 13px;
+      border-radius: 20px; background: #fff;
+      border: 1px solid rgba(122,36,20,.14);
+      box-shadow: 0 10px 22px rgba(122,36,20,.10);
+      display: grid; grid-template-columns: auto 1fr auto;
+      grid-template-areas: "play wave dur" "text text text";
+      gap: 9px 9px; align-items: center; text-align: left;
     }
-    .quote.pop { animation: pop .38s ease; }
-    @keyframes pop { 0% { transform: scale(.95); opacity: .45; } 100% { transform: scale(1); opacity: 1; } }
+    .bubble::after {
+      content: ""; position: absolute; top: -8px; left: 50%; margin-left: -8px;
+      width: 15px; height: 15px; background: #fff;
+      border-left: 1px solid rgba(122,36,20,.14); border-top: 1px solid rgba(122,36,20,.14);
+      transform: rotate(45deg); border-radius: 3px 0 0 0;
+    }
+    .vb {
+      grid-area: play; width: 34px; height: 34px; border-radius: 50%;
+      border: 0; padding: 0; display: grid; place-items: center;
+      background: linear-gradient(135deg, #d66a22, #f2c14e);
+      color: #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(214,106,34,.35);
+    }
+    .vb:active { transform: scale(.94); }
+    .wave { grid-area: wave; display: flex; align-items: center; gap: 3px; height: 26px; }
+    .wave i {
+      display: block; width: 3px; height: 8px; border-radius: 2px;
+      background: rgba(122,36,20,.32);
+      animation: barIdle 2.6s ease-in-out infinite;
+    }
+    @keyframes barIdle { 0%,100% { height: 6px; } 50% { height: 12px; } }
+    .bubble.playing .wave i { background: rgba(214,106,34,.85); animation: barPlay .7s ease-in-out infinite; }
+    @keyframes barPlay { 0%,100% { height: 6px; } 50% { height: 22px; } }
+    .dur { grid-area: dur; font-size: 11px; color: #8a4a26; font-weight: 700; }
+
+    .quote-text {
+      grid-area: text; margin: 2px 0 0; font-size: 17px; line-height: 1.62;
+      font-weight: 700; color: #3a1a0c; word-break: break-word; min-height: 62px;
+    }
+    .quote-text.typing::after {
+      content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px;
+      background: var(--orange); vertical-align: -2px;
+      animation: blink .85s steps(1) infinite;
+    }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
 
     .meta { font-size: 12px; color: #8a4a26; min-height: 16px; margin-bottom: 8px; }
     .btn {
@@ -251,7 +286,16 @@
     </div>
 
     <div class="wake-line sleeping" id="wakeLine">还在打盹…</div>
-    <div class="quote" id="quote"></div>
+
+    <div class="bubble" id="bubble">
+      <button class="vb" id="play" aria-label="播放这句语音">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+      </button>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <span class="dur" id="dur">3″</span>
+      <p class="quote-text" id="quote" aria-live="polite"></p>
+    </div>
+
     <div class="meta" id="meta"></div>
     <button class="btn" id="again">再碰一次 · 换一句</button>
     <div class="foot">张裕文创 · 长尾猫手帐本</div>
@@ -297,7 +341,78 @@
     const catSvg = document.getElementById("catSvg");
     const catWrap = document.getElementById("catWrap");
     const wakeLine = document.getElementById("wakeLine");
+    const bubbleEl = document.getElementById("bubble");
+    const playBtn = document.getElementById("play");
+    const durEl = document.getElementById("dur");
+    const waveEl = document.getElementById("wave");
     const STORAGE_KEY = "zy_tipsy_cat_seen_v1";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canSpeak = "speechSynthesis" in window;
+
+    // 波形条：12 根，随机高度错位，看起来像语音消息
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement("i");
+      b.style.animationDelay = (i * 0.09) + "s";
+      b.style.height = (6 + (i % 4) * 3) + "px";
+      waveEl.appendChild(b);
+    }
+
+    let typeTimer = null;
+    let current = "";
+
+    function stopTyping() {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+      bubbleEl.classList.remove("playing");
+    }
+
+    function typeOut(text) {
+      stopTyping();
+      current = text;
+      // 语音条时长（按 16 字/秒 估算）
+      const secs = Math.max(2, Math.round(text.length / 16));
+      durEl.textContent = secs + "″";
+      quoteEl.textContent = "";
+
+      if (reduceMotion) {
+        quoteEl.textContent = text;
+        return;
+      }
+
+      bubbleEl.classList.add("playing");
+      quoteEl.classList.add("typing");
+      let i = 0;
+      (function step() {
+        if (i >= text.length) {
+          quoteEl.classList.remove("typing");
+          bubbleEl.classList.remove("playing");
+          return;
+        }
+        const ch = text[i++];
+        quoteEl.textContent += ch;
+        let delay = 62;
+        if ("。！？".indexOf(ch) > -1) delay = 320;
+        else if ("，、；：".indexOf(ch) > -1) delay = 165;
+        else if (ch === "…") delay = 240;
+        typeTimer = setTimeout(step, delay);
+      })();
+    }
+
+    function speak(text) {
+      if (!canSpeak) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        u.rate = 0.98;
+        u.pitch = 1.12;
+        const v = (speechSynthesis.getVoices() || []).filter(function (x) {
+          return /zh|Chinese/i.test(x.lang);
+        })[0];
+        if (v) u.voice = v;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
 
     function getSeen() {
       try {
@@ -328,7 +443,7 @@
       if (e.animationName === "wakeBounce") catSvg.classList.remove("waking");
     });
 
-    function draw() {
+    function draw(withVoice) {
       const total = QUOTES.length;
       let available = [];
       for (let i = 0; i < total; i++) if (!seen.includes(i)) available.push(i);
@@ -344,22 +459,32 @@
       seen.push(idx);
       setSeen(seen);
 
-      quoteEl.textContent = QUOTES[idx];
-      quoteEl.classList.remove("pop");
-      void quoteEl.offsetWidth;
-      quoteEl.classList.add("pop");
+      typeOut(QUOTES[idx]);
+      if (withVoice) speak(QUOTES[idx]);
 
       metaEl.textContent = reset
         ? "这一轮 30 句发完了，已重新洗牌"
         : `已抽 ${seen.length} / ${total} 句 · 不重复`;
     }
 
-    draw();
+    draw(false);
     // 碰标签进来 = 已经碰过了，自己醒，用户不用再点一次
     setTimeout(wakeCat, 420);
 
+    // 点语音条：真发声（系统语音）+ 重新逐字
+    playBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      typeOut(current);
+      speak(current);
+    });
+
+    // 点文字：重播逐字字幕
+    bubbleEl.addEventListener("click", function () {
+      typeOut(current);
+    });
+
     againBtn.addEventListener("click", function () {
-      draw();
+      draw(false);
       if (!catSvg.classList.contains("waking")) {
         catSvg.classList.remove("waking");
         void catSvg.offsetWidth;
