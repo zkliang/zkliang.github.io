@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>张裕 · 麒麒麟麟碰碰本</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#14070a" />
+  <style>
+    :root { --c: #8c1d2f; --gold: #d8b36a; --cream: #fff8ee; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #4a101b, #14070a 72%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #fff; overflow: hidden;
+    }
+    .bg {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(216,179,106,.14), transparent 28%),
+        radial-gradient(circle at 80% 70%, rgba(140,29,47,.35), transparent 34%);
+    }
+    .card {
+      position: relative; width: min(92vw, 420px); padding: 26px 22px 18px;
+      border-radius: 28px; text-align: center; color: #2a1515;
+      background: linear-gradient(160deg, rgba(255,248,238,.98), rgba(255,240,220,.95));
+      border: 1px solid rgba(216,179,106,.65);
+      box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.6);
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 8px; border-radius: 22px;
+      border: 1px solid rgba(140,29,47,.12); pointer-events: none;
+    }
+    .avatar {
+      width: 148px; height: 148px; margin: 6px auto 10px; border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 34% 28%, #fff 0%, var(--c) 72%);
+      box-shadow: 0 16px 34px rgba(140,29,47,.28), inset 0 -8px 18px rgba(0,0,0,.14);
+      animation: float 3.2s ease-in-out infinite;
+      font-size: 72px; font-weight: 900; color: #fff; letter-spacing: 4px;
+    }
+    .avatar::after {
+      content: ""; position: absolute; inset: -9px; border-radius: 50%;
+      border: 2px dashed rgba(216,179,106,.75); animation: spin 16s linear infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .name { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: var(--c); }
+    .message {
+      min-height: 106px; margin: 14px 0 8px; padding: 16px 14px; border-radius: 18px;
+      background: #fff; border: 1px dashed rgba(140,29,47,.28);
+      font-size: 17px; line-height: 1.65; display: flex; align-items: center; justify-content: center;
+    }
+    .message.pop { animation: pop .36s ease; }
+    @keyframes pop { 0% { transform: scale(.96); opacity: .55; } 100% { transform: scale(1); opacity: 1; } }
+    .meta { font-size: 12px; color: #8a6a5a; margin-bottom: 12px; min-height: 16px; }
+    button {
+      width: 100%; border: 0; border-radius: 999px; padding: 13px 16px;
+      background: linear-gradient(135deg, #8c1d2f, #b3263d); color: #fff;
+      font-size: 15px; font-weight: 700; letter-spacing: 1px;
+      box-shadow: 0 10px 24px rgba(140,29,47,.3); cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    .hint { margin-top: 13px; font-size: 14px; line-height: 1.5; color: #8c1d2f; }
+    .hint a { color: #8c1d2f; font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(140,29,47,.35); }
+    .footer { margin-top: 14px; font-size: 11px; letter-spacing: 2px; color: #a08472; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="card">
+    <div class="avatar" id="avatar"><span id="avatarText">麒</span></div>
+    <div class="name" id="name">麒麒醒了</div>
+    <div class="message" id="message">正在醒来…</div>
+    <div class="meta" id="meta"></div>
+    <button id="again">再碰一次（模拟）</button>
+    <div class="hint" id="hint"></div>
+    <div class="footer">张裕文创 · 1914 双麒麟</div>
+  </main>
+
+  <script>
+    const POOLS = {
+      qiqi: {
+        name: "麒麒醒了",
+        avatar: "麒",
+        color: "#8c1d2f",
+        hint: "把手机贴到「麟麟」挂件上，看看另一只说了什么。",
+        nextChar: "linlin",
+        nextLabel: "去找麟麟 →",
+        pool: [
+          "麒麒醒了。今日宜：把想做的事写下来，然后去喝一杯。",
+          "你碰醒我了。作为交换，送你一句：今天适合微醺，不适合赶工。",
+          "麒麒盯着你呢——写满之前，别轻易合上。",
+          "这页留给你。写点大的，反正麒麒替你守着。",
+          "今日宜：记一笔灵感，再记一笔想喝的酒。",
+          "麒麒提醒：慢一点写，酒才陈得香。",
+          "你碰我一下，我送你一句：先写下来，再去碰杯。",
+          "别急着翻页。麒麒刚把好运藏在这一页。",
+          "笔记本是新的，今天也是。写吧。",
+          "麒麒的隐藏技能：把拖延变成陈酿。",
+          "今日忌：空着本子出门。宜：带一支笔。",
+          "你来了。麒麒把今天的微醺额度调高了一格。",
+          "写不下去的时候，就画一只麒麟。比如我。",
+          "麒麒悄悄说：张裕的葡萄，比你的待办事项甜。",
+          "这一页归你，下一杯归我。",
+          "麒麒醒了，好运也醒了。继续写。"
+        ]
+      },
+      linlin: {
+        name: "麟麟也醒了",
+        avatar: "麟",
+        color: "#7a4b1f",
+        hint: "把手机贴到「麒麒」挂件上，看看另一只说了什么。",
+        nextChar: "qiqi",
+        nextLabel: "去找麒麒 →",
+        pool: [
+          "麟麟也醒了。今日宜：把想见的人写进日程。",
+          "你碰醒我了。送你一句：好事要慢慢陈，别急着开瓶。",
+          "麟麟看着你呢——写满这一本，运气会自己找上门。",
+          "这一页留给你。写点温柔的，麟麟负责吉祥。",
+          "今日宜：记一笔心愿，再记一笔相聚。",
+          "麟麟提醒：酒要陈，话要真，字要写下去。",
+          "你碰我一下，我送你一句：把今天写成值得回味的一页。",
+          "别急着合上。麟麟刚把一点好运夹在这一页。",
+          "本子是新的，运气也是。写吧。",
+          "麟麟的隐藏技能：把普通日子酿成好日子。",
+          "今日忌：把想做的事只留在脑子里。宜：写下来。",
+          "你来了。麟麟把今天的吉祥值调高了一格。",
+          "写不下去的时候，就画一只麒麟。比如我。",
+          "麟麟悄悄说：张裕的橡木桶，比你的烦恼有耐心。",
+          "这一页归你，下一杯归我们。",
+          "麟麟醒了，好事也醒了。继续写。"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const char = (params.get("char") || "qiqi").toLowerCase() === "linlin" ? "linlin" : "qiqi";
+    const c = POOLS[char];
+
+    const avatarText = document.getElementById("avatarText");
+    const nameEl = document.getElementById("name");
+    const messageEl = document.getElementById("message");
+    const metaEl = document.getElementById("meta");
+    const hintEl = document.getElementById("hint");
+    const againBtn = document.getElementById("again");
+
+    document.documentElement.style.setProperty("--c", c.color);
+    avatarText.textContent = c.avatar;
+    nameEl.textContent = c.name;
+    hintEl.innerHTML = `${c.hint} <a href="?char=${c.nextChar}">${c.nextLabel}</a>`;
+
+    const storageKey = `zy_nfc_${char}_seen`;
+
+    function getSeen() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(raw)) return [];
+        const valid = raw.filter(n => Number.isInteger(n) && n >= 0 && n < c.pool.length);
+        return [...new Set(valid)];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setSeen(arr) {
+      try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    let seen = getSeen();
+
+    function draw() {
+      const total = c.pool.length;
+      let available = [];
+      for (let i = 0; i < total; i++) {
+        if (!seen.includes(i)) available.push(i);
+      }
+
+      let reset = false;
+      if (available.length === 0) {
+        seen = [];
+        reset = true;
+        available = Array.from({ length: total }, (_, i) => i);
+      }
+
+      const idx = available[Math.floor(Math.random() * available.length)];
+      seen.push(idx);
+      setSeen(seen);
+
+      messageEl.textContent = c.pool[idx];
+      messageEl.classList.remove("pop");
+      void messageEl.offsetWidth;
+      messageEl.classList.add("pop");
+
+      metaEl.textContent = reset
+        ? `这一轮抽完了，已重新洗牌 · 本轮第 1 / ${total} 条`
+        : `本地记忆：已抽 ${seen.length} / ${total} 条，不重复`;
+    }
+
+    againBtn.addEventListener("click", draw);
+    draw();
+  </script>
+</body>
+</html>
