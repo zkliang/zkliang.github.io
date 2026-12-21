@@ -154,10 +154,7 @@
       background: var(--orange); vertical-align: -2px;
       animation: blink .85s steps(1) infinite;
     }
-    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
-
-    .meta { font-size: 12px; color: #8a4a26; min-height: 16px; margin-bottom: 8px; }
-    .btn {
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }    .btn {
       width: 100%; border: 0; border-radius: 999px; padding: 13px 16px;
       background: linear-gradient(135deg, #7a2414, #d66a22); color: #fff;
       font-size: 15px; font-weight: 800; letter-spacing: 1px;
@@ -294,10 +291,7 @@
       <div class="wave" id="wave" aria-hidden="true"></div>
       <span class="dur" id="dur">3″</span>
       <p class="quote-text" id="quote" aria-live="polite"></p>
-    </div>
-
-    <div class="meta" id="meta"></div>
-    <button class="btn" id="again">再碰一次 · 换一句</button>
+    </div>    <button class="btn" id="again">再碰一次 · 换一句</button>
     <div class="foot">张裕文创 · 长尾猫手帐本</div>
   </main>
 
@@ -335,9 +329,7 @@
       "再碰我一次，本喵还有好运没发完。"
     ];
 
-    const quoteEl = document.getElementById("quote");
-    const metaEl = document.getElementById("meta");
-    const againBtn = document.getElementById("again");
+    const quoteEl = document.getElementById("quote");    const againBtn = document.getElementById("again");
     const catSvg = document.getElementById("catSvg");
     const catWrap = document.getElementById("catWrap");
     const wakeLine = document.getElementById("wakeLine");
@@ -448,10 +440,8 @@
       let available = [];
       for (let i = 0; i < total; i++) if (!seen.includes(i)) available.push(i);
 
-      let reset = false;
       if (available.length === 0) {
         seen = [];
-        reset = true;
         available = Array.from({ length: total }, (_, i) => i);
       }
 
@@ -461,10 +451,6 @@
 
       typeOut(QUOTES[idx]);
       if (withVoice) speak(QUOTES[idx]);
-
-      metaEl.textContent = reset
-        ? "这一轮 30 句发完了，已重新洗牌"
-        : `已抽 ${seen.length} / ${total} 句 · 不重复`;
     }
 
     draw(false);
