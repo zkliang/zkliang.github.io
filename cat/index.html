@@ -2,194 +2,334 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>张裕 · 长尾猫手帐本</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>张裕 · 长尾猫 Tipsy Cat</title>
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#14070a" />
+  <meta name="theme-color" content="#c95d22" />
   <style>
-    :root { --c: #8c1d2f; --gold: #d8b36a; --cream: #fff8ee; }
+    :root {
+      --orange: #d66a22;
+      --deep: #7a2414;
+      --gold: #f2c14e;
+      --cream: #fff6e5;
+      --klein: #002FA7;
+      --wine: #7d1424;
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 0%, #4a101b, #14070a 72%);
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px 0;
+      background: radial-gradient(circle at 50% 0%, #ffe08a 0%, #f6b44c 38%, #c95d22 100%);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: #fff; overflow: hidden;
+      color: #3a1a0c; overflow-x: hidden;
     }
-    .bg {
-      position: fixed; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 18%, rgba(216,179,106,.14), transparent 28%),
-        radial-gradient(circle at 80% 72%, rgba(140,29,47,.35), transparent 34%);
+    .bubbles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bubbles span {
+      position: absolute; bottom: -40px; width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,.45); animation: rise linear infinite;
     }
-    .card {
-      position: relative; width: min(92vw, 420px); padding: 26px 22px 18px;
-      border-radius: 28px; text-align: center; color: #2a1515;
-      background: linear-gradient(160deg, rgba(255,248,238,.98), rgba(255,240,220,.95));
-      border: 1px solid rgba(216,179,106,.65);
-      box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.6);
+    .bubbles span:nth-child(2n) { background: rgba(0,47,167,.28); }
+    @keyframes rise { to { transform: translateY(-110vh) scale(1.4); opacity: 0; } }
+
+    .stage {
+      position: relative; z-index: 1;
+      width: min(92vw, 430px); padding: 18px 18px 16px; margin: auto;
+      border-radius: 30px; text-align: center;
+      background: linear-gradient(165deg, rgba(255,248,232,.98), rgba(255,232,190,.95));
+      border: 2px solid rgba(0,47,167,.25);
+      box-shadow: 0 26px 70px rgba(96,33,10,.35), inset 0 0 0 1px rgba(255,255,255,.7);
     }
-    .card::before {
-      content: ""; position: absolute; inset: 8px; border-radius: 22px;
-      border: 1px solid rgba(140,29,47,.12); pointer-events: none;
+    .tag {
+      display: inline-block; max-width: 100%;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--deep); color: #ffe8b8;
+      font-size: 11px; letter-spacing: 1px; line-height: 1.5; font-weight: 800;
+      box-shadow: 0 4px 0 rgba(0,47,167,.25);
     }
-    .avatar {
-      width: 148px; height: 148px; margin: 6px auto 10px; border-radius: 50%;
-      display: grid; place-items: center; position: relative;
-      background: radial-gradient(circle at 34% 26%, #fff 0%, #f6e7d2 68%, #eedcc2 100%);
-      box-shadow: 0 16px 34px rgba(140,29,47,.2), inset 0 -8px 18px rgba(0,0,0,.07);
-      animation: float 3.4s ease-in-out infinite;
+
+    /* 比例盒子：任何屏宽下猫和酒瓶一起等比缩放，不会再撑破卡片 */
+    .cat-wrap {
+      position: relative; width: 100%; max-width: 300px;
+      height: 0; padding-bottom: 93.3%; margin: 4px auto 2px;
     }
-    .avatar::after {
-      content: ""; position: absolute; inset: -9px; border-radius: 50%;
-      border: 2px dashed rgba(216,179,106,.75); animation: spin 18s linear infinite;
+    .bottle-svg {
+      position: absolute; left: -4%; bottom: 0; width: 104%; height: auto;
+      z-index: 1; transform-origin: 50% 80%;
+      animation: bottleRock 4.8s ease-in-out infinite;
+      pointer-events: none;
     }
-    .avatar svg { width: 112px; height: 112px; display: block; }
-    .tail { transform-box: fill-box; transform-origin: 6% 92%; animation: wag 2.8s ease-in-out infinite; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes wag { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
-    .name { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: var(--c); }
-    .message {
-      min-height: 106px; margin: 14px 0 8px; padding: 16px 14px; border-radius: 18px;
-      background: #fff; border: 1px dashed rgba(140,29,47,.28);
-      font-size: 17px; line-height: 1.65; display: flex; align-items: center; justify-content: center;
+    @keyframes bottleRock {
+      0%,100% { transform: rotate(-5deg); }
+      50% { transform: rotate(-2deg) translateY(-3px); }
     }
-    .message.pop { animation: pop .36s ease; }
-    @keyframes pop { 0% { transform: scale(.96); opacity: .55; } 100% { transform: scale(1); opacity: 1; } }
-    .meta { font-size: 12px; color: #8a6a5a; margin-bottom: 12px; min-height: 16px; }
-    button {
+
+    .cat {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform-origin: 50% 90%; z-index: 2;
+      animation: breathe 4.2s ease-in-out infinite;
+      transition: filter .3s ease;
+    }
+    @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02, 1.035); } }
+    .cat.waking { animation: wakeBounce .65s ease; }
+    @keyframes wakeBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08, .94) rotate(-3deg); }
+      55% { transform: scale(.96, 1.08) rotate(2deg); }
+      80% { transform: scale(1.03, .98) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .cat.asleep { filter: saturate(.82) brightness(.96); }
+    .tail { transform-origin: 168px 205px; animation: tailWave 3.4s ease-in-out infinite; }
+    .cat.asleep .tail { animation: tailSleep 5.2s ease-in-out infinite; }
+    @keyframes tailWave { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+    @keyframes tailSleep { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+    .z {
+      position: absolute; top: 6%; left: 31%; font-weight: 900; color: var(--klein);
+      font-size: 18px; opacity: .5; animation: zFloat 2.8s ease-in-out infinite;
+      transition: opacity .25s ease; z-index: 4;
+    }
+    .z.two { left: 27%; top: 16%; font-size: 13px; animation-delay: .9s; }
+    @keyframes zFloat {
+      0%,100% { transform: translate(0,0); opacity: .2; }
+      50% { transform: translate(-6px,-9px); opacity: .75; }
+    }
+    .cat-wrap.awake .z { opacity: 0; animation: none; }
+
+    .wake-line {
+      margin: 2px 0 10px; font-size: 26px; font-weight: 900; letter-spacing: 2px;
+      color: var(--deep); min-height: 36px;
+      transition: opacity .25s ease, color .25s ease;
+      text-shadow: 0 2px 0 rgba(255,255,255,.85);
+    }
+    .wake-line.sleeping { opacity: .72; }
+    .wake-line.awake { opacity: 1; color: var(--klein); animation: wakePop .45s ease; }
+    @keyframes wakePop {
+      0% { transform: scale(.9); opacity: .3; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .quote {
+      min-height: 94px; margin: 6px 0 10px; padding: 15px 14px; border-radius: 18px;
+      background: #fff; border: 1px dashed rgba(122,36,20,.28);
+      font-size: 17px; line-height: 1.65; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      word-break: break-word;
+    }
+    .quote.pop { animation: pop .38s ease; }
+    @keyframes pop { 0% { transform: scale(.95); opacity: .45; } 100% { transform: scale(1); opacity: 1; } }
+
+    .meta { font-size: 12px; color: #8a4a26; min-height: 16px; margin-bottom: 8px; }
+    .btn {
       width: 100%; border: 0; border-radius: 999px; padding: 13px 16px;
-      background: linear-gradient(135deg, #8c1d2f, #b3263d); color: #fff;
-      font-size: 15px; font-weight: 700; letter-spacing: 1px;
-      box-shadow: 0 10px 24px rgba(140,29,47,.3); cursor: pointer;
+      background: linear-gradient(135deg, #7a2414, #d66a22); color: #fff;
+      font-size: 15px; font-weight: 800; letter-spacing: 1px;
+      box-shadow: 0 10px 24px rgba(122,36,20,.32); cursor: pointer;
     }
-    button:active { transform: scale(.98); }
-    .hint { margin-top: 13px; font-size: 14px; line-height: 1.5; color: #8c1d2f; }
-    .hint a { color: #8c1d2f; font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(140,29,47,.35); }
-    .footer { margin-top: 14px; font-size: 11px; letter-spacing: 2px; color: #a08472; }
+    .btn:active { transform: scale(.98); }
+    .foot { margin-top: 12px; font-size: 11px; letter-spacing: 1.2px; color: #8a4a26; }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="bubbles" aria-hidden="true">
+    <span style="left:8%; width:14px; height:14px; animation-duration:11s;"></span>
+    <span style="left:22%; width:8px; height:8px; animation-duration:8s; animation-delay:2s;"></span>
+    <span style="left:42%; width:12px; height:12px; animation-duration:13s; animation-delay:1s;"></span>
+    <span style="left:65%; width:9px; height:9px; animation-duration:9s; animation-delay:3s;"></span>
+    <span style="left:82%; width:15px; height:15px; animation-duration:12s; animation-delay:1.5s;"></span>
+    <span style="left:92%; width:7px; height:7px; animation-duration:7s; animation-delay:4s;"></span>
+  </div>
 
-  <main class="card">
-    <div class="avatar" id="avatar">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:#8c1d2f">
-          <!-- 耳朵 -->
-          <path d="M40 33 L34 13 L54 24" />
-          <path d="M76 33 L82 13 L62 24" />
-          <!-- 头 -->
-          <circle cx="58" cy="55" r="26" />
-          <!-- 闭着的眼睛 -->
-          <path d="M45 53 q5 6 10 0" stroke-width="4" />
-          <path d="M61 53 q5 6 10 0" stroke-width="4" />
-          <!-- 鼻子与嘴 -->
-          <path d="M58 62 l-3.2 3 h6.4 z" fill="#8c1d2f" stroke="none" />
-          <path d="M58 65 v4" stroke-width="3.5" />
-          <!-- 胡须 -->
-          <path d="M33 58 h-9" stroke-width="3" />
-          <path d="M33 65 l-9 4" stroke-width="3" />
-          <path d="M83 58 h9" stroke-width="3" />
-          <path d="M83 65 l9 4" stroke-width="3" />
-          <!-- 长尾巴 -->
-          <path class="tail" d="M82 74 q24 8 25 -16 q1 -15 -13 -18" stroke-width="8" />
+  <main class="stage">
+    <div class="tag">TIPSY CAT · 微醺有度</div>
+
+    <div class="cat-wrap" id="catWrap" aria-label="长尾猫动画">
+      <div class="z" id="z1" aria-hidden="true">z</div>
+      <div class="z two" id="z2" aria-hidden="true">z</div>
+
+      <!-- 横倒的大酒瓶（底层） -->
+      <svg class="bottle-svg" viewBox="0 0 360 120" role="img" aria-label="倒在地上的张裕葡萄酒瓶">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#173b2c"/>
+            <stop offset="30%" stop-color="#0b2018"/>
+            <stop offset="70%" stop-color="#153326"/>
+            <stop offset="100%" stop-color="#08140f"/>
+          </linearGradient>
+          <linearGradient id="wineLiquid" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4a0815"/>
+            <stop offset="55%" stop-color="#8f1d2f"/>
+            <stop offset="100%" stop-color="#3b0510"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f7dc8c"/>
+            <stop offset="50%" stop-color="#d8a63c"/>
+            <stop offset="100%" stop-color="#b38022"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="175" cy="102" rx="145" ry="10" fill="rgba(70,20,5,.22)"/>
+        <path d="M46 88 C20 91 8 100 2 108 C24 112 52 106 72 98 Z" fill="url(#wineLiquid)" opacity=".82"/>
+
+        <path d="M42 30 C28 36 24 48 26 64 C28 82 40 92 58 92 L246 92 C264 92 276 80 276 60 C276 40 264 28 246 28 L58 28 C50 28 46 29 42 30 Z"
+              fill="url(#glass)" stroke="#06100b" stroke-width="5"/>
+
+        <path d="M48 56 C48 46 56 40 68 40 L238 40 C250 40 258 48 258 60 C258 74 248 82 236 82 L66 82 C54 82 46 74 46 64 Z"
+              fill="url(#wineLiquid)" opacity=".72"/>
+
+        <path d="M276 44 L334 40 C344 39 350 46 350 56 C350 66 344 73 334 72 L276 68 Z"
+              fill="url(#glass)" stroke="#06100b" stroke-width="5" stroke-linejoin="round"/>
+
+        <rect x="332" y="38" width="16" height="36" rx="5" fill="url(#gold)" stroke="#5a3a0b" stroke-width="3"/>
+        <rect x="346" y="43" width="12" height="26" rx="4" fill="#8f3a12" stroke="#4d1907" stroke-width="3"/>
+
+        <path d="M74 35 C128 31 198 31 244 35" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+        <path d="M70 86 C132 90 204 90 246 86" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+
+        <rect x="86" y="34" width="118" height="52" rx="8" fill="#fff4dc" stroke="#c69a43" stroke-width="3"/>
+        <rect x="92" y="40" width="106" height="40" rx="5" fill="none" stroke="#b52437" stroke-width="2" opacity=".75"/>
+        <text x="145" y="59" text-anchor="middle" font-size="18" font-weight="900" fill="#7a1424" letter-spacing="2">张裕</text>
+        <text x="145" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#9c6b1e" letter-spacing="1.5">CHANGYU · 微醺</text>
+        <circle cx="194" cy="60" r="7" fill="#b52437" opacity=".75"/>
+      </svg>
+
+      <!-- 长尾猫 -->
+      <svg class="cat asleep" id="catSvg" viewBox="0 0 280 280" role="img" aria-label="张裕长尾猫">
+        <defs>
+          <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f2a33f"/><stop offset="52%" stop-color="#d66a22"/><stop offset="100%" stop-color="#8f3a12"/>
+          </linearGradient>
+          <linearGradient id="furLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd89b"/><stop offset="100%" stop-color="#eda64b"/>
+          </linearGradient>
+          <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e66a3a" stop-opacity=".55"/><stop offset="100%" stop-color="#e66a3a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <g class="tail">
+          <path d="M152 212 C222 220 262 176 256 112 C251 56 208 24 154 26 C116 28 88 48 78 78" fill="none" stroke="#6b1d0d" stroke-width="40" stroke-linecap="round"/>
+          <path d="M152 212 C222 220 262 176 256 112 C251 56 208 24 154 26 C116 28 88 48 78 78" fill="none" stroke="url(#fur)" stroke-width="30" stroke-linecap="round"/>
+          <path d="M228 178 C236 166 240 152 240 138" fill="none" stroke="#6b1d0d" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+          <path d="M246 120 C244 104 238 90 228 78" fill="none" stroke="#6b1d0d" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+          <path d="M214 48 C200 38 184 33 168 33" fill="none" stroke="#6b1d0d" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+          <path d="M146 34 C132 37 119 43 108 52" fill="none" stroke="#6b1d0d" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+          <path d="M88 68 C84 74 80 81 78 88" fill="none" stroke="#6b1d0d" stroke-width="6" stroke-linecap="round" opacity=".5"/>
         </g>
+
+        <path d="M56 220 C30 188 34 142 68 114 C96 90 136 84 168 98 C204 114 218 154 204 192 C192 226 154 244 114 240 C88 238 68 234 56 220 Z" fill="url(#fur)" stroke="#6b1d0d" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M92 226 C72 202 76 166 104 148 C130 132 166 144 178 172 C188 198 172 222 142 230 C122 235 104 234 92 226 Z" fill="url(#furLight)" opacity=".82"/>
+        <path d="M62 162 C74 154 86 150 98 149" fill="none" stroke="#6b1d0d" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+        <path d="M56 190 C70 182 84 178 98 178" fill="none" stroke="#6b1d0d" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+        <path d="M160 108 C172 112 182 120 190 130" fill="none" stroke="#6b1d0d" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+
+        <path d="M116 226 C110 192 132 164 166 162 C202 160 230 184 230 216 C230 248 202 266 168 264 C138 262 120 250 116 226 Z" fill="url(#fur)" stroke="#6b1d0d" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M132 184 L124 156 L154 170 Z" fill="#d66a22" stroke="#6b1d0d" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M196 166 L224 150 L218 182 Z" fill="#d66a22" stroke="#6b1d0d" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M134 178 L130 165 L146 172 Z" fill="#ffd3b3"/>
+        <path d="M206 172 L218 163 L215 179 Z" fill="#ffd3b3"/>
+        <path d="M156 176 L154 190 M168 172 L168 188 M180 174 L182 188" stroke="#6b1d0d" stroke-width="4.5" stroke-linecap="round" opacity=".62"/>
+        <path d="M140 206 Q154 199 168 208" fill="none" stroke="#32150a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M186 208 Q198 199 212 206" fill="none" stroke="#32150a" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="155" cy="214" r="5.5" fill="#32150a"/>
+        <circle cx="198" cy="214" r="5.5" fill="#32150a"/>
+        <circle cx="156.8" cy="212.2" r="1.6" fill="#fff"/>
+        <circle cx="199.8" cy="212.2" r="1.6" fill="#fff"/>
+        <circle cx="140" cy="226" r="12" fill="url(#cheek)"/>
+        <circle cx="212" cy="226" r="12" fill="url(#cheek)"/>
+        <path d="M170 226 L182 226 L176 234 Z" fill="#6b1d0d"/>
+        <path d="M164 240 Q176 246 188 240" fill="none" stroke="#6b1d0d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M176 234 L176 241" stroke="#6b1d0d" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M132 226 L112 220 M132 234 L112 238" stroke="#6b1d0d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <path d="M218 226 L238 220 M218 234 L238 238" stroke="#6b1d0d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="144" cy="254" rx="20" ry="11" fill="#f3ae52" stroke="#6b1d0d" stroke-width="5"/>
+        <ellipse cx="194" cy="254" rx="20" ry="11" fill="#f3ae52" stroke="#6b1d0d" stroke-width="5"/>
+        <path d="M138 254 L138 259 M148 254 L148 259 M188 254 L188 259 M198 254 L198 259" stroke="#6b1d0d" stroke-width="3" stroke-linecap="round" opacity=".6"/>
       </svg>
     </div>
 
-    <div class="name" id="name">阿尾醒了</div>
-    <div class="message" id="message">正在伸懒腰…</div>
+    <div class="wake-line sleeping" id="wakeLine">还在打盹…</div>
+    <div class="quote" id="quote"></div>
     <div class="meta" id="meta"></div>
-    <button id="again">再碰一次（模拟）</button>
-    <div class="hint" id="hint"></div>
-    <div class="footer">张裕文创 · 长尾猫手帐本</div>
+    <button class="btn" id="again">再碰一次 · 换一句</button>
+    <div class="foot">张裕文创 · 长尾猫手帐本</div>
   </main>
 
   <script>
-    const SPOTS = {
-      cover: {
-        name: "阿尾醒了",
-        hint: "翻到内页书签，把手机贴上去，阿尾会趴到你笔边。",
-        next: "inside",
-        nextLabel: "去找内页的阿尾 →",
-        pool: [
-          "阿尾醒了。今日宜：把想喝的那一杯，先写进周末。",
-          "你碰醒我了。猫的规矩：先写三行，再开一瓶。",
-          "爪子按在纸上，就是这个意思——继续写。",
-          "今日宜：记一笔灵感，再记一笔想见的人。",
-          "阿尾提醒：酒要陈，字要慢慢写。",
-          "尾巴扫过这一页，今天的坏运气就算清干净了。",
-          "别急着合上。我刚把一句好运压在纸缝里。",
-          "手帐是新的，今天也是。写吧。",
-          "阿尾的隐藏技能：把拖延酿成陈酿。",
-          "今日忌：空着本子出门。宜：带一支笔。",
-          "你来了。我把今天的微醺额度往上调了一格。",
-          "写不下去的时候，就画一只猫。比如我，尾巴很长。",
-          "阿尾悄悄说：张裕的葡萄，比你的待办清单甜。",
-          "这一页归你，下一杯归我。",
-          "我趴在你的字旁边，替你守着。",
-          "阿尾醒了，好运也醒了。继续写。"
-        ]
-      },
-      inside: {
-        name: "阿尾趴在你笔上",
-        hint: "合上本子前，再贴一下封面，让它跟你说声早安。",
-        next: "cover",
-        nextLabel: "回到封面的阿尾 →",
-        pool: [
-          "今天只写一句：什么让你笑了一下？",
-          "写三件小事，都必须是今天真的发生过的。",
-          "这一页留给今天最想留住的那个画面。",
-          "给三个月后的自己写一句话，我替你看着。",
-          "今天有没有一件事，值得开一瓶？写下来。",
-          "记一笔：今天谁对你好了？名字要写清楚。",
-          "尾巴卷住笔尖——先写完，再改。修改是明天的事。",
-          "今天天气怎么样？写在右上角，像给这一天盖个章。",
-          "写下一个你想去的地方，越具体越好。",
-          "今天花得最值的一笔钱，是什么？",
-          "有没有一句别人随口说的话，你一直在想？抄下来。",
-          "今天你忍住了什么？这也值得记。",
-          "写一个你今天比昨天做得好的小地方。",
-          "睡前交给我：明天必须做的一件事，只写一件。",
-          "今天什么味道让你想起某个人？",
-          "这一页留白也可以。猫也常常什么都不做。"
-        ]
-      }
-    };
+    const QUOTES = [
+      "尾巴这么长，是为了把今天的好运多卷一点回来。",
+      "本喵不赶路，只赶在微醺之前把灵感写完。",
+      "你碰我一下，我替你把烦恼推到海里去。",
+      "今日宜：写一页字，喝一小口，装一个大大的懒。",
+      "别急着合上本子，我的尾巴还没收回来。",
+      "长尾猫的隐藏技能：把普通日子过成海边假期。",
+      "酒要慢慢喝，字要慢慢写，猫要慢慢醒。",
+      "你负责认真生活，我负责认真打盹。",
+      "这一页归你，下一杯归我。",
+      "微醺不是醉，是给心情加一层柔光滤镜。",
+      "尾巴长一点好，能勾住快乐，也能扫走焦虑。",
+      "今日忌：空着本子出门。宜：带一支笔，带一点好心情。",
+      "我把贝壳、酒瓶和小章鱼都藏在这一页了，慢慢找。",
+      "写不下去的时候，就画一只长尾猫。比如我。",
+      "海风一吹，尾巴一甩，今天的灵感就来了。",
+      "本喵醒着的时候很拽，微醺的时候很可爱。",
+      "别把日子写得太满，留一行给不期而遇的惊喜。",
+      "你碰醒我了。作为交换，送你一句：今天适合微醺，不适合内耗。",
+      "张裕的葡萄很甜，但不如你今天写下的愿望甜。",
+      "长尾猫守则第一条：快乐要及时记录。",
+      "小酒瓶一碰，烦恼自动下线。",
+      "尾巴卷住的是好运，放开的是烦恼。",
+      "今天不卷了，今天卷尾巴。",
+      "把想做的事写下来，它就成功了一半。",
+      "本喵负责吉祥，你负责把今天过得漂亮。",
+      "这一口不敬别人，敬认真生活的你。",
+      "海边的猫不焦虑，因为它知道潮水会回来。",
+      "写满这一页，今天的微醺额度自动加一格。",
+      "长尾猫路过你的本子，顺便留下一句：你做得不错。",
+      "再碰我一次，本喵还有好运没发完。"
+    ];
 
-    const params = new URLSearchParams(location.search);
-    const raw = (params.get("spot") || params.get("char") || "cover").toLowerCase();
-    const key = (raw === "inside" || raw === "linlin" || raw === "l") ? "inside" : "cover";
-    const s = SPOTS[key];
-
-    const nameEl = document.getElementById("name");
-    const messageEl = document.getElementById("message");
+    const quoteEl = document.getElementById("quote");
     const metaEl = document.getElementById("meta");
-    const hintEl = document.getElementById("hint");
     const againBtn = document.getElementById("again");
-
-    nameEl.textContent = s.name;
-    hintEl.innerHTML = `${s.hint} <a href="?spot=${s.next}">${s.nextLabel}</a>`;
-
-    const storageKey = `zy_cat_${key}_seen`;
+    const catSvg = document.getElementById("catSvg");
+    const catWrap = document.getElementById("catWrap");
+    const wakeLine = document.getElementById("wakeLine");
+    const STORAGE_KEY = "zy_tipsy_cat_seen_v1";
 
     function getSeen() {
       try {
-        const arr = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        if (!Array.isArray(arr)) return [];
-        return [...new Set(arr.filter(n => Number.isInteger(n) && n >= 0 && n < s.pool.length))];
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(raw)) return [];
+        const valid = raw.filter(n => Number.isInteger(n) && n >= 0 && n < QUOTES.length);
+        return [...new Set(valid)];
       } catch (e) { return []; }
     }
-
     function setSeen(arr) {
-      try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
     }
 
     let seen = getSeen();
 
+    function wakeCat() {
+      catWrap.classList.add("awake");
+      catSvg.classList.remove("asleep", "waking");
+      void catSvg.offsetWidth;
+      catSvg.classList.add("waking");
+      wakeLine.textContent = "醉猫醒了";
+      wakeLine.classList.remove("sleeping");
+      wakeLine.classList.add("awake");
+    }
+
+    // 动画播完就摘掉类，让呼吸动画恢复，避免第二、三次点击失去呼吸感
+    catSvg.addEventListener("animationend", function (e) {
+      if (e.animationName === "wakeBounce") catSvg.classList.remove("waking");
+    });
+
     function draw() {
-      const total = s.pool.length;
+      const total = QUOTES.length;
       let available = [];
       for (let i = 0; i < total; i++) if (!seen.includes(i)) available.push(i);
 
@@ -204,18 +344,28 @@
       seen.push(idx);
       setSeen(seen);
 
-      messageEl.textContent = s.pool[idx];
-      messageEl.classList.remove("pop");
-      void messageEl.offsetWidth;
-      messageEl.classList.add("pop");
+      quoteEl.textContent = QUOTES[idx];
+      quoteEl.classList.remove("pop");
+      void quoteEl.offsetWidth;
+      quoteEl.classList.add("pop");
 
       metaEl.textContent = reset
-        ? `这一轮抽完了，已重新洗牌 · 本轮第 1 / ${total} 条`
-        : `本地记忆：已抽 ${seen.length} / ${total} 条，不重复`;
+        ? "这一轮 30 句发完了，已重新洗牌"
+        : `已抽 ${seen.length} / ${total} 句 · 不重复`;
     }
 
-    againBtn.addEventListener("click", draw);
     draw();
+    // 碰标签进来 = 已经碰过了，自己醒，用户不用再点一次
+    setTimeout(wakeCat, 420);
+
+    againBtn.addEventListener("click", function () {
+      draw();
+      if (!catSvg.classList.contains("waking")) {
+        catSvg.classList.remove("waking");
+        void catSvg.offsetWidth;
+        catSvg.classList.add("waking");
+      }
+    });
   </script>
 </body>
 </html>
