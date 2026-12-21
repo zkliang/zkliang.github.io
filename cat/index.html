@@ -134,6 +134,13 @@
       color: #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(214,106,34,.35);
     }
     .vb:active { transform: scale(.94); }
+    /* 自动播放被浏览器拦下时，用脉冲圈提示“点一下就出声” */
+    .vb.pulse { animation: vbPulse 1.5s ease-out infinite; }
+    @keyframes vbPulse {
+      0% { box-shadow: 0 4px 10px rgba(214,106,34,.35), 0 0 0 0 rgba(214,106,34,.5); }
+      70% { box-shadow: 0 4px 10px rgba(214,106,34,.35), 0 0 0 12px rgba(214,106,34,0); }
+      100% { box-shadow: 0 4px 10px rgba(214,106,34,.35), 0 0 0 0 rgba(214,106,34,0); }
+    }
     .wave { grid-area: wave; display: flex; align-items: center; gap: 3px; height: 26px; }
     .wave i {
       display: block; width: 3px; height: 8px; border-radius: 2px;
@@ -329,6 +336,12 @@
       "再碰我一次，本喵还有好运没发完。"
     ];
 
+    // 30 句真人感语音（声线 B），文件在 audio/ 下，时长单位毫秒
+    const DURS = [5046,4361,4402,6046,4404,4949,4980,3883,3144,4570,5406,5131,5465,4996,5006,4720,5085,6761,5054,4257,3003,3977,2954,3928,3942,3797,5203,4725,5406,3813];
+    const AUDIO = QUOTES.map(function (_, i) {
+      return "audio/" + (i < 10 ? "0" + i : i) + ".wav";
+    });
+
     const quoteEl = document.getElementById("quote");    const againBtn = document.getElementById("again");
     const catSvg = document.getElementById("catSvg");
     const catWrap = document.getElementById("catWrap");
@@ -339,7 +352,12 @@
     const waveEl = document.getElementById("wave");
     const STORAGE_KEY = "zy_tipsy_cat_seen_v1";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const canSpeak = "speechSynthesis" in window;
+    // 真实音频播放器：一次只播一条
+    const player = new Audio();
+    player.preload = "auto";
+    let curIdx = -1;
+    let unlocked = false;      // 用户是否已经给过手势（解锁出声）
+    let waitingTap = false;    // 自动播放被拦，等用户点一下
 
     // 波形条：12 根，随机高度错位，看起来像语音消息
     for (let i = 0; i < 12; i++) {
@@ -358,12 +376,12 @@
       bubbleEl.classList.remove("playing");
     }
 
-    function typeOut(text) {
+    function typeOut(text, ms) {
       stopTyping();
       current = text;
-      // 语音条时长（按 16 字/秒 估算）
-      const secs = Math.max(2, Math.round(text.length / 16));
-      durEl.textContent = secs + "″";
+      // 时长按真实音频走
+      const total = ms || DURS[curIdx] || 4200;
+      durEl.textContent = Math.max(2, Math.round(total / 1000)) + "″";
       quoteEl.textContent = "";
 
       if (reduceMotion) {
@@ -371,40 +389,84 @@
         return;
       }
 
+      // 标点处停顿更久，整句刚好在音频结束时打完
+      const chars = Array.from(text);
+      const weights = chars.map(function (ch) {
+        if ("。！？".indexOf(ch) > -1) return 3.4;
+        if ("，、；：".indexOf(ch) > -1) return 2.2;
+        if (ch === "…") return 2.6;
+        return 1;
+      });
+      const sum = weights.reduce(function (a, b) { return a + b; }, 0);
+      const unit = Math.max(26, total / sum);
+
       bubbleEl.classList.add("playing");
       quoteEl.classList.add("typing");
       let i = 0;
       (function step() {
-        if (i >= text.length) {
+        if (i >= chars.length) {
           quoteEl.classList.remove("typing");
           bubbleEl.classList.remove("playing");
           return;
         }
-        const ch = text[i++];
-        quoteEl.textContent += ch;
-        let delay = 62;
-        if ("。！？".indexOf(ch) > -1) delay = 320;
-        else if ("，、；：".indexOf(ch) > -1) delay = 165;
-        else if (ch === "…") delay = 240;
+        quoteEl.textContent += chars[i];
+        const delay = Math.max(26, unit * weights[i]);
+        i++;
         typeTimer = setTimeout(step, delay);
       })();
     }
 
-    function speak(text) {
-      if (!canSpeak) return;
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "zh-CN";
-        u.rate = 0.98;
-        u.pitch = 1.12;
-        const v = (speechSynthesis.getVoices() || []).filter(function (x) {
-          return /zh|Chinese/i.test(x.lang);
-        })[0];
-        if (v) u.voice = v;
-        speechSynthesis.speak(u);
-      } catch (e) {}
+    function stopAudio() {
+      try { player.pause(); } catch (e) {}
     }
+
+    // 播放第 idx 条真实语音；返回是否成功出声
+    function playAudio(idx, restartText) {
+      const wasBlocked = waitingTap;
+      curIdx = idx;
+      try {
+        player.pause();
+        player.currentTime = 0;
+      } catch (e) {}
+      if (player.getAttribute("src") !== AUDIO[idx]) player.setAttribute("src", AUDIO[idx]);
+
+      const p = player.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          waitingTap = false;
+          unlocked = true;
+          playBtn.classList.remove("pulse");
+          // 从“被拦”变成“真的响”，字幕跟着音频重新对齐
+          if (wasBlocked) typeOut(current, DURS[idx]);
+        }).catch(function () {
+          waitingTap = true;
+          if (!unlocked) playBtn.classList.add("pulse");
+        });
+      }
+    }
+
+    // 波形跟真实播放状态走
+    player.addEventListener("playing", function () {
+      bubbleEl.classList.add("playing");
+      playBtn.classList.remove("pulse");
+      waitingTap = false;
+    });
+    player.addEventListener("ended", function () {
+      bubbleEl.classList.remove("playing");
+    });
+    player.addEventListener("error", function () {
+      bubbleEl.classList.remove("playing");
+    });
+
+    // 首次触摸/点击页面上任何位置：立刻出声（浏览器要求有手势才能播）
+    function unlockAndPlay() {
+      if (!waitingTap) return;
+      if (curIdx < 0) return;
+      unlocked = true;
+      playAudio(curIdx, true);
+    }
+    document.addEventListener("touchstart", unlockAndPlay, { passive: true, once: false });
+    document.addEventListener("click", unlockAndPlay, { passive: true, once: false });
 
     function getSeen() {
       try {
@@ -449,28 +511,30 @@
       seen.push(idx);
       setSeen(seen);
 
-      typeOut(QUOTES[idx]);
-      if (withVoice) speak(QUOTES[idx]);
+      curIdx = idx;
+      typeOut(QUOTES[idx], DURS[idx]);
+      if (withVoice) playAudio(idx, false);
     }
 
-    draw(false);
+    // 进页面：先出声（能自动播就自动播），被浏览器拦下就等第一次触摸
+    draw(true);
     // 碰标签进来 = 已经碰过了，自己醒，用户不用再点一次
     setTimeout(wakeCat, 420);
 
-    // 点语音条：真发声（系统语音）+ 重新逐字
+    // 点语音条：重新逐字 + 重播真实语音
     playBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      typeOut(current);
-      speak(current);
+      typeOut(current, DURS[curIdx]);
+      playAudio(curIdx, false);
     });
 
-    // 点文字：重播逐字字幕
+    // 点文字：只重播逐字字幕
     bubbleEl.addEventListener("click", function () {
-      typeOut(current);
+      typeOut(current, DURS[curIdx]);
     });
 
     againBtn.addEventListener("click", function () {
-      draw(false);
+      draw(true);
       if (!catSvg.classList.contains("waking")) {
         catSvg.classList.remove("waking");
         void catSvg.offsetWidth;
