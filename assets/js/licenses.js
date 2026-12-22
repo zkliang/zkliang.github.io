@@ -21,6 +21,7 @@ window.FREENAV_LICENSES = {
   flowlauncher: "MIT",
   tweakydriver: "闭源免费",
   pctweaker: "闭源免费",
+  batteryhub: "GPL-3.0-or-later",
   // 办公 & 文档
   libreoffice: "MPL-2.0",
   onlyoffice: "AGPL-3.0",
@@ -45,6 +46,7 @@ window.FREENAV_LICENSES = {
   scribus: "GPL-2.0+",
   pencil2d: "GPL-2.0+",
   fontforge: "GPL-3.0",
+  bingocardcraft: "闭源免费",
   // 开发 & 编程
   vscode: "MIT",
   git: "GPL-2.0",
@@ -94,6 +96,7 @@ window.FREENAV_LICENSES = {
   localai: "MIT",
   anymodelbot: "MIT",
   agentskills: "闭源免费",
+  pixzoo: "闭源免费",
   // 安全 & 隐私
   signal: "AGPL-3.0",
   protonmail: "闭源免费",

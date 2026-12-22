@@ -42,6 +42,7 @@ window.FREENAV_SOFTWARE = [
   { id: "flowlauncher", name: "Flow Launcher", cat: "system", desc: "类 Alfred 的快捷启动器，搜文件、计算、查词一键直达。", url: "https://flowlauncher.com/", pricing: "开源", platforms: ["Win"], tags: ["启动器", "效率"] },
   { id: "tweakydriver", name: "Tweaky Driver", cat: "system", desc: "Windows 驱动检查工具，先看设备与已装版本，再核对候选驱动的来源后下载。", url: "https://pctweaker.app/tweaky-driver/", pricing: "免费增值", platforms: ["Win"], tags: ["驱动", "Windows", "诊断"] },
   { id: "pctweaker", name: "PC Tweaker", cat: "system", desc: "Windows 调优工具，逐项查看启动项与电源设置的作用，改动可撤销。", url: "https://pctweaker.app/", pricing: "免费增值", platforms: ["Win"], tags: ["系统优化", "启动项", "隐私"] },
+  { id: "batteryhub", name: "BatteryHub", cat: "system", desc: "Windows 托盘查看蓝牙与 2.4GHz 无线外设电量的开源小工具，支持分设备提醒。", url: "https://bigtiger12688.github.io/BatteryHub/zh/", pricing: "开源", platforms: ["Win"], tags: ["电量监控", "蓝牙", "外设"] },
 
   // ───────── 办公效率 ─────────
   { id: "libreoffice", name: "LibreOffice", cat: "office", desc: "完整开源办公套件，兼容 Word/Excel/PPT，永久免费无广告。", url: "https://www.libreoffice.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["办公", "替代Office"] },
@@ -68,6 +69,7 @@ window.FREENAV_SOFTWARE = [
   { id: "scribus", name: "Scribus", cat: "design", desc: "开源桌面出版，排版印刷级，替代 InDesign 做小册子。", url: "https://www.scribus.net/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["排版", "出版"] },
   { id: "pencil2d", name: "Pencil2D", cat: "design", desc: "轻量 2D 手绘动画，界面简单适合入门。", url: "https://www.pencil2d.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["动画", "手绘"] },
   { id: "fontforge", name: "FontForge", cat: "design", desc: "开源字体编辑器，创建 / 修改字体、导出多种格式。", url: "https://fontforge.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["字体", "编辑"] },
+  { id: "bingocardcraft", name: "BingoCardCraft", cat: "design", desc: "免费免注册的在线宾果卡生成器，可导出 Story 图、手机壁纸与最多 20 张打乱的可打印 PDF。", url: "https://bingocardcraft.com/", pricing: "免费", platforms: ["Web"], tags: ["宾果卡", "生成器", "可打印"] },
 
   // ───────── 开发编程 ─────────
   { id: "vscode", name: "VS Code", cat: "dev", desc: "微软开源编辑器，插件生态无敌，前后端通吃。", url: "https://code.visualstudio.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["编辑器", "IDE"] },
@@ -121,6 +123,7 @@ window.FREENAV_SOFTWARE = [
   { id: "localai", name: "LocalAI", cat: "ai", desc: "自托管 OpenAI 兼容推理服务，消费级硬件跑大模型。", url: "https://localai.io/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "自托管"], tags: ["推理", "API"] },
   { id: "anymodelbot", name: "AnyModelBot", cat: "ai", desc: "开源桌面 AI 智能体，每个机器人有自己的模型、人设与记忆，可接入微信、飞书。", url: "https://anymodel.bot/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["AI智能体", "本地", "多模型"] },
   { id: "agentskills", name: "Agent Skills", cat: "ai", desc: "免费 AI Agent 技能精选市场，从 63,000+ GitHub 技能中筛出约 1,000 个条目，另收 155 个开源 MCP Server。", url: "https://agent-skills.cc/", pricing: "免费", platforms: ["Web"], tags: ["Agent技能", "MCP", "目录"] },
+  { id: "pixzoo", name: "PixZoo", cat: "ai", desc: "AI 图像与视频创作工作台，聚合多模型生图、图片编辑与视频生成，自带 MCP 与 OpenAPI。", url: "https://pixzoo.ai/", pricing: "免费增值", platforms: ["Web"], tags: ["AI绘画", "视频生成", "多模型"] },
   // ───────── 国产 AI（云端 SaaS）─────────
 { id: "doubao", name: "豆包", cat: "aichina", desc: "字节跳动出品，国民级 AI 助手，聊天、写作、识图全能，免费可用。", url: "https://www.doubao.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "字节", "聊天"] },
 { id: "qwen", name: "通义千问", cat: "aichina", desc: "阿里通义系列大模型，企业办公与长文本处理强，开源权重可自部署。", url: "https://tongyi.aliyun.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "阿里", "长文本"] },
