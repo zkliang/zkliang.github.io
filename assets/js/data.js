@@ -56,6 +56,7 @@ window.FREENAV_SOFTWARE = [
   { id: "standardnotes", name: "Standard Notes", cat: "office", desc: "端到端加密笔记，简洁稳定，适合存敏感信息。", url: "https://standardnotes.com/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux", "Android", "iOS", "Web"], tags: ["笔记", "加密"] },
   { id: "stirlingpdf", name: "Stirling-PDF", cat: "office", desc: "自托管 PDF 工具箱，合并/拆分/转换/加水印一站搞定。", url: "https://github.com/Stirling-Tools/Stirling-PDF", pricing: "开源", platforms: ["Web", "自托管"], tags: ["PDF", "转换"] },
   { id: "localconvert", name: "LocalConvert 批发报价工具", cat: "office", desc: "浏览器里的批发作价工具，按数量算起订量、运费、订金与尾款，可导出客户报价 PDF。", url: "https://localconvert.wantnote.com/quote", pricing: "免费", platforms: ["Web"], tags: ["报价", "批发", "MOQ"] },
+  { id: "jpegtopdf", name: "JPEG to PDF", cat: "office", desc: "免费浏览器本地 JPEG→PDF 转换：无需注册与上传，可多图合一，并带压缩 / 水印 / 加密选项。", url: "https://jpegtopdf.org/", pricing: "免费", platforms: ["Web"], tags: ["PDF", "图片转换", "本地处理"] },
 
   // ───────── 设计创作 ─────────
   { id: "gimp", name: "GIMP", cat: "design", desc: "开源版 Photoshop，修图、绘图、图层全支持。", url: "https://www.gimp.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["修图", "替代PS"] },
@@ -70,6 +71,7 @@ window.FREENAV_SOFTWARE = [
   { id: "pencil2d", name: "Pencil2D", cat: "design", desc: "轻量 2D 手绘动画，界面简单适合入门。", url: "https://www.pencil2d.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["动画", "手绘"] },
   { id: "fontforge", name: "FontForge", cat: "design", desc: "开源字体编辑器，创建 / 修改字体、导出多种格式。", url: "https://fontforge.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["字体", "编辑"] },
   { id: "bingocardcraft", name: "BingoCardCraft", cat: "design", desc: "免费免注册的在线宾果卡生成器，可导出 Story 图、手机壁纸与最多 20 张打乱的可打印 PDF。", url: "https://bingocardcraft.com/", pricing: "免费", platforms: ["Web"], tags: ["宾果卡", "生成器", "可打印"] },
+  { id: "huiying", name: "绘影 HuiYing", cat: "design", desc: "Windows / macOS 的录屏、截图与实时标注工具：边录边标、滚动长截图、本地 OCR；免费版可用，PRO 一次性买断。", url: "https://screen-annotato.sooolink.cn/", pricing: "免费增值", platforms: ["Win", "Mac"], tags: ["录屏", "截图", "标注"] },
 
   // ───────── 开发编程 ─────────
   { id: "vscode", name: "VS Code", cat: "dev", desc: "微软开源编辑器，插件生态无敌，前后端通吃。", url: "https://code.visualstudio.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["编辑器", "IDE"] },
@@ -84,6 +86,7 @@ window.FREENAV_SOFTWARE = [
   { id: "ohmyzsh", name: "Oh My Zsh", cat: "dev", desc: "Zsh 配置框架，主题插件让命令行好用又好看。", url: "https://ohmyz.sh/", pricing: "开源", platforms: ["Mac", "Linux"], tags: ["终端", "配置"] },
   { id: "goldvmmanager", name: "Gold VM Manager", cat: "dev", desc: "把 Claude Code、Codex 等 AI 编码 agent 放进隔离虚拟机运行的管理器，支持多开与代理出口隔离。", url: "https://goldvmmanager.com/", pricing: "免费增值", platforms: ["Mac", "Win"], tags: ["虚拟机", "AI编程", "隔离"] },
   { id: "openvfx", name: "OpenVFX", cat: "dev", desc: "开源视觉特效库：数千款游戏特效可在线预览，并生成可直接用的 JS / TS 代码（Canvas / WebGL / Three.js）。", url: "https://openvfx.ai/", pricing: "开源", platforms: ["Web"], tags: ["特效", "WebGL", "Three.js"] },
+  { id: "akii", name: "Akii", cat: "dev", desc: "开源（MIT）的 Claude Code 插件：12 skills / 5 agents / 3 commands，做网站 SEO 审计、内容规划与链接检查。", url: "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["Claude Code", "SEO", "开源"] },
 
   // ───────── 影音播放 ─────────
   { id: "vlc", name: "VLC", cat: "media", desc: "万能播放器，几乎通吃所有格式，无广告无间谍。", url: "https://www.videolan.org/vlc/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["播放器", "万能"] },
@@ -125,6 +128,7 @@ window.FREENAV_SOFTWARE = [
   { id: "anymodelbot", name: "AnyModelBot", cat: "ai", desc: "开源桌面 AI 智能体，每个机器人有自己的模型、人设与记忆，可接入微信、飞书。", url: "https://anymodel.bot/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["AI智能体", "本地", "多模型"] },
   { id: "agentskills", name: "Agent Skills", cat: "ai", desc: "免费 AI Agent 技能精选市场，从 63,000+ GitHub 技能中筛出约 1,000 个条目，另收 155 个开源 MCP Server。", url: "https://agent-skills.cc/", pricing: "免费", platforms: ["Web"], tags: ["Agent技能", "MCP", "目录"] },
   { id: "pixzoo", name: "PixZoo", cat: "ai", desc: "AI 图像与视频创作工作台，聚合多模型生图、图片编辑与视频生成，自带 MCP 与 OpenAPI。", url: "https://pixzoo.ai/", pricing: "免费增值", platforms: ["Web"], tags: ["AI绘画", "视频生成", "多模型"] },
+  { id: "orkas", name: "Orkas", cat: "ai", desc: "开源（MIT）本地优先的桌面 AI 智能体团队：Commander 拆解目标、协调 16 个专精 Agent，可接自己的模型。", url: "https://orkas.ai/", pricing: "开源", platforms: ["Win", "Mac"], tags: ["AI智能体", "本地优先", "多智能体"] },
   // ───────── 国产 AI（云端 SaaS）─────────
 { id: "doubao", name: "豆包", cat: "aichina", desc: "字节跳动出品，国民级 AI 助手，聊天、写作、识图全能，免费可用。", url: "https://www.doubao.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "字节", "聊天"] },
 { id: "qwen", name: "通义千问", cat: "aichina", desc: "阿里通义系列大模型，企业办公与长文本处理强，开源权重可自部署。", url: "https://tongyi.aliyun.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "阿里", "长文本"] },

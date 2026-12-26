@@ -34,6 +34,7 @@ window.FREENAV_LICENSES = {
   standardnotes: "GPL-3.0",
   stirlingpdf: "MIT",
   localconvert: "闭源免费",
+  jpegtopdf: "闭源免费",
   // 设计 & 创作
   gimp: "GPL-3.0",
   inkscape: "GPL-2.0+",
@@ -47,6 +48,7 @@ window.FREENAV_LICENSES = {
   pencil2d: "GPL-2.0+",
   fontforge: "GPL-3.0",
   bingocardcraft: "闭源免费",
+  huiying: "闭源免费",
   // 开发 & 编程
   vscode: "MIT",
   git: "GPL-2.0",
@@ -60,6 +62,7 @@ window.FREENAV_LICENSES = {
   ohmyzsh: "MIT",
   goldvmmanager: "源码公开（无许可证）",
   openvfx: "Zlib",
+  akii: "MIT",
   // 影音 & 媒体
   vlc: "GPL-2.0+",
   mpv: "GPL-2.0+",
@@ -98,6 +101,7 @@ window.FREENAV_LICENSES = {
   anymodelbot: "MIT",
   agentskills: "闭源免费",
   pixzoo: "闭源免费",
+  orkas: "MIT",
   // 安全 & 隐私
   signal: "AGPL-3.0",
   protonmail: "闭源免费",
