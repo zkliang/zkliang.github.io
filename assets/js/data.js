@@ -83,6 +83,7 @@ window.FREENAV_SOFTWARE = [
   { id: "warp", name: "Warp", cat: "dev", desc: "智能终端，命令补全与可分享块，Shell 体验升级。", url: "https://www.warp.dev/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux"], tags: ["终端", "效率"] },
   { id: "ohmyzsh", name: "Oh My Zsh", cat: "dev", desc: "Zsh 配置框架，主题插件让命令行好用又好看。", url: "https://ohmyz.sh/", pricing: "开源", platforms: ["Mac", "Linux"], tags: ["终端", "配置"] },
   { id: "goldvmmanager", name: "Gold VM Manager", cat: "dev", desc: "把 Claude Code、Codex 等 AI 编码 agent 放进隔离虚拟机运行的管理器，支持多开与代理出口隔离。", url: "https://goldvmmanager.com/", pricing: "免费增值", platforms: ["Mac", "Win"], tags: ["虚拟机", "AI编程", "隔离"] },
+  { id: "openvfx", name: "OpenVFX", cat: "dev", desc: "开源视觉特效库：数千款游戏特效可在线预览，并生成可直接用的 JS / TS 代码（Canvas / WebGL / Three.js）。", url: "https://openvfx.ai/", pricing: "开源", platforms: ["Web"], tags: ["特效", "WebGL", "Three.js"] },
 
   // ───────── 影音播放 ─────────
   { id: "vlc", name: "VLC", cat: "media", desc: "万能播放器，几乎通吃所有格式，无广告无间谍。", url: "https://www.videolan.org/vlc/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["播放器", "万能"] },
@@ -168,6 +169,7 @@ window.FREENAV_SOFTWARE = [
   { id: "privacybadger", name: "Privacy Badger", cat: "security", desc: "EFF 出品的反追踪插件，自动学习屏蔽跟踪器。", url: "https://privacybadger.org/", pricing: "开源", platforms: ["Web"], tags: ["反追踪", "插件"] },
   { id: "ipcomcc", name: "IPCOM.CC", cat: "security", desc: "IP 查询与检测工具，识别 VPN、代理、Tor 与机房 IP，附纯净度参考。", url: "https://ipcom.cc/", pricing: "免费", platforms: ["Web"], tags: ["IP查询", "隐私检测", "网络工具"] },
   { id: "solobox", name: "SoloBox", cat: "security", desc: "端侧加密的个人数字保险箱，重要文件与账号信息安全存储，可设失联交付与定时交付。", url: "https://www.soloboxapp.com/", pricing: "免费", platforms: ["Android", "iOS"], tags: ["数字遗产", "加密存储", "时间胶囊"] },
+  { id: "proxyworkbench", name: "Proxy Workbench", cat: "security", desc: "开源的免费代理与 VPN 候选检查工具，在设备上测试公开连接并按国家筛选可用候选。", url: "https://proxyworkbench.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android"], tags: ["代理", "VPN", "网络"] },
 
   // ───────── 学习资源 ─────────
   { id: "anki", name: "Anki", cat: "study", desc: "间隔重复记忆卡，背单词/备考神器，开源同步。", url: "https://apps.ankiweb.net/", pricing: "开源", platforms: ["Win", "Mac", "Linux", "Android", "iOS"], tags: ["记忆卡", "备考"] },
@@ -180,6 +182,7 @@ window.FREENAV_SOFTWARE = [
   { id: "coursera", name: "Coursera", cat: "study", desc: "名校公开课平台，大量免费旁听课程。", url: "https://www.coursera.org/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["公开课", "名校"] },
   { id: "sidehustlecheck", name: "精选副业", cat: "study", desc: "五道题的副业方向测评，按时间、预算与能力给出三个可验证方向。", url: "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/", pricing: "免费", platforms: ["Web"], tags: ["副业", "测评", "决策"] },
   { id: "baifenjiakao", name: "百分驾考 PC版", cat: "study", desc: "Windows 桌面驾考题库，科目一、科目四专项练习与 100 题模拟考试。", url: "https://www.1jiakao.cn/pc/", pricing: "免费", platforms: ["Win"], tags: ["驾考", "题库", "模拟考试"] },
+  { id: "novip", name: "NOVIP 大学生免费工具箱", cat: "study", desc: "约 100 个大学生免费工具：证件照控 KB、PDF 合并、成绩反推、报名材料打包，免登录、浏览器本地处理。", url: "https://novip.site/", pricing: "免费", platforms: ["Web"], tags: ["大学生", "工具箱", "免费"] },
 
   // ───────── 移动应用 ─────────
   { id: "fdroid", name: "F-Droid", cat: "mobile", desc: "开源安卓应用商店，无追踪、可验证构建。", url: "https://f-droid.org/", pricing: "开源", platforms: ["Android"], tags: ["应用商店", "开源"] },

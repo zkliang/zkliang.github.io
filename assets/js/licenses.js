@@ -59,6 +59,7 @@ window.FREENAV_LICENSES = {
   warp: "闭源免费",
   ohmyzsh: "MIT",
   goldvmmanager: "源码公开（无许可证）",
+  openvfx: "Zlib",
   // 影音 & 媒体
   vlc: "GPL-2.0+",
   mpv: "GPL-2.0+",
@@ -108,6 +109,7 @@ window.FREENAV_LICENSES = {
   privacybadger: "GPL-3.0",
   ipcomcc: "闭源免费",
   solobox: "闭源免费",
+  proxyworkbench: "AGPL-3.0",
   // 学习 & 教育
   anki: "AGPL-3.0",
   zotero: "AGPL-3.0",
@@ -119,6 +121,7 @@ window.FREENAV_LICENSES = {
   coursera: "闭源免费",
   sidehustlecheck: "闭源免费",
   baifenjiakao: "闭源免费",
+  novip: "闭源免费",
   // 移动 & 安卓
   fdroid: "GPL-3.0",
   aurora: "GPL-3.0",
