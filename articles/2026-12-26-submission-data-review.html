@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>30 封投稿、21 款上线：我们把 75 天的投稿数据全摊开了 · FreeNav 专栏</title>
+  <meta name="description" content="75 天收到 30 封投稿（GitHub 19、邮件 11），涉及 31 款工具，21 款上线。上线率、平均耗时、被婉拒的两种理由、6 份补材料，以及我们纠正过的标注错误，全部公开。" />
+  <link rel="canonical" href="https://freenav.net/articles/2026-12-26-submission-data-review.html" />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FreeNav" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="30 封投稿、21 款上线：我们把 75 天的投稿数据全摊开了" />
+  <meta property="og:description" content="75 天收到 30 封投稿（GitHub 19、邮件 11），涉及 31 款工具，21 款上线。上线率、平均耗时、被婉拒的两种理由、6 份补材料，以及我们纠正过的标注错误，全部公开。" />
+  <meta property="og:url" content="https://freenav.net/articles/2026-12-26-submission-data-review.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://freenav.net/og-blog.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/css/style.min.css" />
+  <link rel="stylesheet" href="../assets/css/widgets.css" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">◆</span><span class="brand-name">FreeNav</span><span class="brand-sub">免费软件导航</span></a>
+      <nav class="top-nav">
+        <a href="/#categories">全部分类</a>
+        <a href="/#columns">细分专题</a>
+        <a href="/tools.html">全部工具</a>
+        <a href="/picker.html">场景选型</a>
+        <a href="/blog.html" class="active nav-cta">专栏</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="blog-main" id="top">
+    <article class="container post">
+      <p class="post-kicker">站点运营 · 投稿数据</p>
+      <h1 class="post-title">30 封投稿、21 款上线：我们把 75 天的投稿数据全摊开了</h1>
+      <p class="post-meta">2026-12-26 · 约 9 分钟阅读</p>
+
+      <div class="post-body">
+        <p>10 月 13 日，GitHub 上出现了第一条投稿 Issue（Orkas）。到 12 月 26 日，FreeNav 一共收到 30 封投稿：GitHub Issue 19 封、邮件 11 封。其中一封邮件一次投了两款工具，所以一共涉及 31 款。</p>
+        <p>投稿数据一直躺在我们的后台文档里。趁着年底，把它摊开写一篇：好的、难看的、被婉拒的、还没上线的，都讲。</p>
+
+        <h2>一、先看数字</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead><tr><th>指标</th><th>数字</th></tr></thead>
+            <tbody>
+              <tr><td>投稿</td><td>30 封（GitHub Issue 19 · 邮件 11）</td></tr>
+              <tr><td>涉及工具</td><td>31 款（有一封邮件投了两款）</td></tr>
+              <tr><td>已上线</td><td>21 款</td></tr>
+              <tr><td>未上线 · 等对方确认</td><td>2 款</td></tr>
+              <tr><td>未上线 · 补材料</td><td>6 款</td></tr>
+              <tr><td>婉拒</td><td>2 款</td></tr>
+              <tr><td>上线率</td><td>21 / 31 ≈ 68%</td></tr>
+              <tr><td>上线耗时</td><td>平均 10.1 天，中位数 1 天（最快 0 天，最慢 74 天）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>「上线」的算法是：有独立详情页、进了工具数据、在<a href="/tools.html">全部工具</a>里搜得到。处理周期从收到投稿那天算到详情页上线那天。</p>
+        <p>10.1 天的平均数是被一条 74 天的 Orkas 拉高的。大多数是 0–1 天：材料齐、核验通过，当天或第二天就上线了。拖得久的，多半是在等对方回信补材料。</p>
+
+        <h2>二、21 款上线都落在哪</h2>
+        <p>AI &amp; 智能 4 款，开发 &amp; 编程 3 款，学习 &amp; 教育 3 款，系统工具 3 款，安全 &amp; 隐私 3 款，设计 &amp; 创作 2 款，办公 &amp; 文档 2 款，影音 &amp; 媒体 1 款。</p>
+        <p>AI 类最多，也符合这两个月的热度。但另一个发现是：<strong>投稿里「 AI 工具」的重复率很高，能最终上线的反而未必是最会写简介的那些。</strong>审核看的是网站能不能打开、许可证有没有、收费口径讲没讲清楚。</p>
+
+        <h2>三、被婉拒的两封，其实都很诚实</h2>
+        <p>两款被婉拒的工具，投稿人自己就把情况写得很清楚：</p>
+        <ul>
+          <li><strong>AIFormChecker</strong>——AI 健身 / 高尔夫动作分析，投稿里直接写「本站为付费服务，并非免费或开源软件。单条视频 $9.90」。功能看着不错，但 FreeNav 的门槛是「核心功能免费可用」，纯付费不收录。</li>
+          <li><strong>Get-Pro.app</strong>——ChatGPT Plus / Pro 账号代充服务，付费；投稿里也坦白「不是 AI 生成器工具」。它不在免费 / 开源软件的范围里。</li>
+        </ul>
+        <p>这两封，我们拒绝的不是质量，是「不符合定义」。对方没有夸大，我们也就直说。</p>
+
+        <h2>四、6 份「补材料」，都在等什么</h2>
+        <ul>
+          <li><strong>Nano Banana 中文站</strong>——官网能打开，但响应要 15 秒左右；需要确认站点是否稳定、与 Google 是什么关系、免费额度是否长期有效。</li>
+          <li><strong>RouteReel</strong>——官网 20–40 秒无响应，我们这边打不开，等截图 / 录屏与运营主体。</li>
+          <li><strong>Anagnoraxis 网络检测</strong>——官网 16 秒无响应，等截图。</li>
+          <li><strong>货号取图</strong>——缺官网与截图；补材料的回信 3 次都退信了，没送到。</li>
+          <li><strong>三屏成片</strong>——等对方确认访问性、主体、开源与收费关系。</li>
+          <li><strong>千城软件库 / 全程软件库</strong>——同一个 APK（包名 com.digou.app）、同一个网盘链接，却用两个名字、两个邮箱来投稿，没有官网。需要先讲清楚。</li>
+        </ul>
+        <p>「补材料」不是打回。多数时候只是两件事：<strong>我们这边打不开</strong>，或者 <strong>你说开源，但仓库里没有 LICENSE</strong>。</p>
+
+        <h2>五、把「投稿说的」和「我们核到的」分开</h2>
+        <p>这 75 天里，被我们改过口径的地方不少，挑几个说：</p>
+        <ul>
+          <li><strong>Gold VM Manager</strong>：投稿自称「免费开源底座」，仓库根目录却没有 LICENSE 文件。代码公开不等于开源，我们标「源码公开（无许可证）」；另外有 $29 买断的编排功能，所以是「免费增值」。</li>
+          <li><strong>DoView</strong>：发布仓库只有安装包与说明，没有 LICENSE，按「免费（闭源）」标注，不列入开源。</li>
+          <li><strong>OpenVFX</strong>：投稿写 2,128 款特效，我们核验时官网已写到 4,295，作者回信说现在超过 6,600 且每天在加。最后写成「数千款开源全 3D 游戏视觉特效（持续更新，最新数量以官网为准）」。</li>
+          <li><strong>SoloBox</strong>：投稿写开发单位是成都天份科技有限公司，官网隐私政策列出的运营主体却是 SAFESTONE TECHNOLOGY PTE. LTD.。两者关系待确认，页面先按投稿方口径并注明。</li>
+          <li><strong>PC Tweaker</strong>：我们一开始标「免费（闭源）」，投稿方来信指出有 Pro 付费版，于是改成「免费增值」。</li>
+          <li><strong>PixZoo</strong>：有免费版，但免费版作品仅限个人非商业；另有 ¥58 起的积分包与 $6.99/月起的订阅，标「免费增值」。</li>
+        </ul>
+        <p>这些不是「挑刺」。<strong>一个站点的可信度，就藏在它愿不愿意把话说得比厂商更准一点。</strong></p>
+
+        <h2>六、也说说我们做得不好的</h2>
+        <p>光说成绩没意思，这一段是问题清单：</p>
+        <ul>
+          <li><strong>4 款已通过核验的工具，拖了 19 天才上线。</strong>Orkas、JPEG to PDF、绘影 HuiYing、Akii 都是 12 月 7 日通过的，却一直挂着「已通过 · 制作中」；到 12 月 26 日才补齐详情页。期间首页「最新收录」里还列着这 4 条只有收录公告、详情页是 404 的条目。现在已全部补上，首页那 21 条「最新收录」条条可点。</li>
+          <li><strong>邮件退信。</strong>Outlook 连续报 550 5.7.501 垃圾邮件策略，给 IPCOM.CC、AnyModelBot 的「已上线」链接邮件被退回，给货号取图的补材料回信三次都没送到。12 月 26 日重发了前两封，均无退信；货号取图那封仍未送达。</li>
+          <li><strong>一条通知发错了地方。</strong>12 月 12 日，把「AnyModelBot 已上线」的评论错发到了 Akii 的 Issue 里。12 月 26 日已删除并在原 Issue 里更正。</li>
+        </ul>
+        <p>透明不是只公布好看的数字。<strong>错了就改，改过的每一次都记在<a href="/changelog.html">更新日志</a>里。</strong></p>
+
+        <h2>七、给下一个投稿的人</h2>
+        <p>看完这些数字，如果你也想投稿，下面几件事能让审核快很多：</p>
+        <ul>
+          <li><strong>给官网，别只给网盘。</strong>没有官网、没有运营主体，我们没法核验。</li>
+          <li><strong>把 LICENSE 说清楚。</strong>仓库没有 LICENSE 就别写「开源」；可以公开源码，但不能标开源。</li>
+          <li><strong>「完全免费」如果其实有付费档，请直说。</strong>免费增值也可以收录，只要说清楚边界。</li>
+          <li><strong>确认官网我们自己打得开。</strong>超时、被墙、需要登录才能看，都要在投稿里说明。</li>
+          <li><strong>一个工具一封投稿。</strong>同一款工具换名字、换邮箱重投，反而会让审核卡住。</li>
+        </ul>
+        <p>投稿可以走 <a href="/submit.html">提交页</a>，或直接 <a href="https://github.com/zkliang/zkliang.github.io/issues/new" target="_blank" rel="noopener noreferrer">在 GitHub 提 Issue</a>，也可以给 zkl3@msn.com 发邮件。每条投稿的处理进度，都记在<a href="/changelog.html#submission-log">收录动态 · 投稿台账</a>里。</p>
+
+        <h2>写在最后</h2>
+        <p>75 天、30 封投稿、21 款上线，这个数字并不大。但每一个数字都能对上：21 个详情页在<a href="/tools.html">全部工具</a>里，每一条回复在每个 Issue / 邮件里，每一次改口在<a href="/changelog.html">更新日志</a>里。</p>
+        <p>谢谢这 75 天里愿意给 FreeNav 写信的人。下一条投稿，我们照着同一套标准看。</p>
+      </div>
+
+      <div class="share-bar">
+        <span class="share-label">📤 这篇有用？分享出去，帮更多人找到 FreeNav</span>
+        <div class="share-btns">
+          <button data-share="link" type="button">复制链接</button>
+          <button data-share="wechat" type="button">微信文案</button>
+          <button data-share="weibo" type="button">微博文案</button>
+          <button data-share="xiaohongshu" type="button">小红书/知乎文案</button>
+          <button data-share="headline" type="button">头条/B站文案</button>
+          <button data-share="native" type="button">系统分享</button>
+        </div>
+        <p class="share-tip">复制的文案已按平台适配：严格平台（小红书 / 知乎 / 头条 / B站）用纯文字带出「FreeNav（freenav.net）」做品牌记忆、不含外链与返佣话术；公众号 / 微博可带文章链接直接回流。</p>
+      </div>
+
+      <div class="post-end">
+        <p class="post-end-title">发现错漏，或有想看的专题？</p>
+        <div class="post-end-actions">
+          <a class="post-end-btn" href="https://github.com/zkliang/zkliang.github.io/issues/new" target="_blank" rel="noopener noreferrer">去 GitHub 提 Issue</a>
+          <a class="post-end-btn ghost" href="/submit.html">提交工具 / 纠错</a>
+        </div>
+        <p class="post-end-note">本站不追踪你；投稿与纠错均不要求注册。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <p class="footer-brand">◆ FreeNav</p>
+        <p class="footer-note">精选免费 / 开源软件导航。内容灵感与清单来源：<a href="https://fmhy.net/" target="_blank" rel="noopener noreferrer">fmhy.net</a>（Free Media Heck Yeah）。</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">链接</p>
+        <p><a href="/">首页</a></p>
+        <p><a href="/tools.html">全部工具</a></p>
+        <p><a href="/included.html">收录</a>
+        <a href="/blog.html">专栏</a></p>
+        <p><a href="/picker.html">场景选型</a></p>
+        <p><a href="/submit.html">提交工具 / 纠错</a></p>
+        <p><a href="/privacy.html">隐私政策</a></p>
+        <p><a href="/disclaimer.html">免责声明</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> FreeNav · 免费与开源软件导航</span></div>
+  </footer>
+
+  <script>document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());</script>
+  <script defer src="../assets/js/theme.min.js"></script>
+  <script defer src="../assets/js/sw-register.js"></script>
+  <script defer src="../assets/js/pwa-install.min.js"></script>
+  <script defer src="../assets/js/share.min.js"></script>
+  <script async src="https://cn.vercount.one/js"></script>
+</body>
+</html>

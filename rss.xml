@@ -5,8 +5,15 @@
     <link>https://freenav.net</link>
     <description>精选 149 款真正免费、开源的软件，覆盖 11 大场景，附 5 个差异化专题对比表与测评。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://freenav.net/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>30 封投稿、21 款上线：我们把 75 天的投稿数据全摊开了</title>
+      <link>https://freenav.net/articles/2026-12-26-submission-data-review.html</link>
+      <guid isPermaLink="true">https://freenav.net/articles/2026-12-26-submission-data-review.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>75 天收到 30 封投稿（GitHub 19、邮件 11），涉及 31 款工具，21 款上线。上线率、平均耗时、被婉拒的两种理由、6 份补材料，以及我们纠正过的标注错误，全部公开。</description>
+    </item>
     <item>
       <title>一份投稿是怎么被审核的：FreeNav 的收录标准与决策过程</title>
       <link>https://freenav.net/articles/2026-11-23-how-we-review-submissions.html</link>
