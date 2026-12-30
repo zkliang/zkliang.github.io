@@ -43,6 +43,7 @@ window.FREENAV_SOFTWARE = [
   { id: "tweakydriver", name: "Tweaky Driver", cat: "system", desc: "Windows 驱动检查工具，先看设备与已装版本，再核对候选驱动的来源后下载。", url: "https://pctweaker.app/tweaky-driver/", pricing: "免费增值", platforms: ["Win"], tags: ["驱动", "Windows", "诊断"] },
   { id: "pctweaker", name: "PC Tweaker", cat: "system", desc: "Windows 调优工具，逐项查看启动项与电源设置的作用，改动可撤销。", url: "https://pctweaker.app/", pricing: "免费增值", platforms: ["Win"], tags: ["系统优化", "启动项", "隐私"] },
   { id: "batteryhub", name: "BatteryHub", cat: "system", desc: "Windows 托盘查看蓝牙与 2.4GHz 无线外设电量的开源小工具，支持分设备提醒。", url: "https://bigtiger12688.github.io/BatteryHub/zh/", pricing: "开源", platforms: ["Win"], tags: ["电量监控", "蓝牙", "外设"] },
+  { id: "winharbor", name: "WinHarbor", cat: "system", desc: "在 Linux 桌面上用 Wine 跑 Windows 应用编辑本地文件，还能把文件和打开方式存成一组快捷方式。", url: "https://winharbor.hikariserver.com/", pricing: "开源", platforms: ["Linux"], tags: ["Wine", "Linux", "Windows应用"] },
 
   // ───────── 办公效率 ─────────
   { id: "libreoffice", name: "LibreOffice", cat: "office", desc: "完整开源办公套件，兼容 Word/Excel/PPT，永久免费无广告。", url: "https://www.libreoffice.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["办公", "替代Office"] },
@@ -57,6 +58,8 @@ window.FREENAV_SOFTWARE = [
   { id: "stirlingpdf", name: "Stirling-PDF", cat: "office", desc: "自托管 PDF 工具箱，合并/拆分/转换/加水印一站搞定。", url: "https://github.com/Stirling-Tools/Stirling-PDF", pricing: "开源", platforms: ["Web", "自托管"], tags: ["PDF", "转换"] },
   { id: "localconvert", name: "LocalConvert 批发报价工具", cat: "office", desc: "浏览器里的批发作价工具，按数量算起订量、运费、订金与尾款，可导出客户报价 PDF。", url: "https://localconvert.wantnote.com/quote", pricing: "免费", platforms: ["Web"], tags: ["报价", "批发", "MOQ"] },
   { id: "jpegtopdf", name: "JPEG to PDF", cat: "office", desc: "免费浏览器本地 JPEG→PDF 转换：无需注册与上传，可多图合一，并带压缩 / 水印 / 加密选项。", url: "https://jpegtopdf.org/", pricing: "免费", platforms: ["Web"], tags: ["PDF", "图片转换", "本地处理"] },
+  { id: "tsfanyi", name: "天使翻译在线估价", cat: "office", desc: "输入字数就能估算翻译预算与工期，文件字数在浏览器本地统计；免费试算、无需注册。", url: "https://www.tsfanyi.com/quote/", pricing: "免费", platforms: ["Web"], tags: ["翻译", "估价", "预算"] },
+  { id: "olenri", name: "OLENRI", cat: "office", desc: "帮你梳理思路、比较选择的决策效率应用：给出清晰报告与下一步行动；基础功能免费，Plus/Pro 可选订阅。", url: "https://olenri.com/zh/", pricing: "免费增值", platforms: ["iOS", "Android"], tags: ["决策", "效率", "笔记"] },
 
   // ───────── 设计创作 ─────────
   { id: "gimp", name: "GIMP", cat: "design", desc: "开源版 Photoshop，修图、绘图、图层全支持。", url: "https://www.gimp.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["修图", "替代PS"] },
@@ -100,6 +103,7 @@ window.FREENAV_SOFTWARE = [
   { id: "ffmpeg", name: "ffmpeg", cat: "media", desc: "命令行音视频瑞士军刀，转换/截取/录制的底层引擎。", url: "https://ffmpeg.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["音视频", "命令行"] },
   { id: "plex", name: "Plex", cat: "media", desc: "媒体服务器，远程串流你的影音库，免费版够用。", url: "https://www.plex.tv/", pricing: "免费增值", platforms: ["Win", "Mac", "Linux", "Android", "iOS", "自托管"], tags: ["影音库", "串流"] },
   { id: "doview", name: "DoView", cat: "media", desc: "免费本地漫画与图片阅读器，直接打开 ZIP/CBZ/RAR/7z，支持条漫竖滚与日漫双页。", url: "https://github.com/DoView1/DoView-release/releases", pricing: "免费", platforms: ["Win", "Mac", "Linux"], tags: ["漫画", "图片阅读", "阅读器"] },
+  { id: "textremover", name: "TextRemover.video", cat: "media", desc: "浏览器里的 AI 视频去文字工具：背景重建去掉硬字幕，保留原分辨率；注册送 15 credits。", url: "https://textremover.video/", pricing: "免费增值", platforms: ["Web"], tags: ["去字幕", "视频编辑", "AI"] },
 
   // ───────── 下载工具 ─────────
   { id: "qbittorrent", name: "qBittorrent", cat: "download", desc: "无广告开源 BT 客户端，搜索与做种稳定。", url: "https://www.qbittorrent.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["BT", "无广告"] },

@@ -22,6 +22,7 @@ window.FREENAV_LICENSES = {
   tweakydriver: "闭源免费",
   pctweaker: "闭源免费",
   batteryhub: "GPL-3.0-or-later",
+  winharbor: "MIT",
   // 办公 & 文档
   libreoffice: "MPL-2.0",
   onlyoffice: "AGPL-3.0",
@@ -35,6 +36,8 @@ window.FREENAV_LICENSES = {
   stirlingpdf: "MIT",
   localconvert: "闭源免费",
   jpegtopdf: "闭源免费",
+  tsfanyi: "闭源免费",
+  olenri: "闭源免费",
   // 设计 & 创作
   gimp: "GPL-3.0",
   inkscape: "GPL-2.0+",
@@ -75,6 +78,7 @@ window.FREENAV_LICENSES = {
   ffmpeg: "LGPL-2.1",
   plex: "闭源免费",
   doview: "闭源免费",
+  textremover: "闭源免费",
   // 下载 & 传输
   qbittorrent: "GPL-2.0+",
   transmission: "GPL-2.0+",
