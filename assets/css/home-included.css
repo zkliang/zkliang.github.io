@@ -19,3 +19,10 @@
 @media (max-width: 640px) {
   .hi-list { grid-template-columns: 1fr; }
 }
+
+/* 默认只显示前 8 条，其余折叠（由 index.html 内联脚本加 is-collapsed） */
+.hi-list.is-collapsed .hi-item:nth-child(n+9) { display: none; }
+.hi-toggle-row { margin: 0 0 12px; }
+.hi-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--accent); font-size: 13px; cursor: pointer; }
+.hi-toggle:hover { border-color: var(--accent); }
+.hi-toggle[hidden] { display: none; }
