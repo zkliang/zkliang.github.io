@@ -117,6 +117,7 @@ window.FREENAV_SOFTWARE = [
   { id: "downzemall", name: "DownZemAll", cat: "download", desc: "开源下载管理器，批量抓取页面里的所有链接。", url: "https://www.arrow-dl.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["批量", "抓取"] },
   { id: "cobalt", name: "Cobalt", cat: "download", desc: "开源在线媒体下载器，粘贴链接即得视频/音频，干净无广告。", url: "https://cobalt.tools/", pricing: "开源", platforms: ["Web"], tags: ["在线", "视频"] },
   { id: "justseconds", name: "JustSeconds", cat: "download", desc: "浏览器端的大文件与文件夹传输：上传后把链接发给对方，无需双方同时在线；访客每日 5 GB、链接 7 天有效。", url: "https://justseconds.app/zh-cn", pricing: "免费", platforms: ["Web"], tags: ["文件传输", "大文件", "分享"] },
+  { id: "omniget", name: "OmniGet", cat: "download", desc: "免费开源的桌面下载器：视频、音频、图片、种子与直链文件统一管理，支持 yt-dlp，还带本地 MCP 服务器。", url: "https://getomniget.com/zh", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["下载器", "yt-dlp", "MCP"] },
 
   // ───────── AI 工具 ─────────
   { id: "ollama", name: "Ollama", cat: "ai", desc: "本地运行大模型最简单方式，一行命令跑 Llama/Mistral。", url: "https://ollama.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["本地大模型", "LLM"] },

@@ -91,6 +91,7 @@ window.FREENAV_LICENSES = {
   downzemall: "GPL-3.0",
   cobalt: "MIT",
   justseconds: "闭源免费",
+  omniget: "GPL-3.0",
   // AI & 智能
   ollama: "MIT",
   lmstudio: "闭源免费",
