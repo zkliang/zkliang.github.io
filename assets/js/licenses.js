@@ -90,6 +90,7 @@ window.FREENAV_LICENSES = {
   persepolis: "GPL-3.0",
   downzemall: "GPL-3.0",
   cobalt: "MIT",
+  justseconds: "闭源免费",
   // AI & 智能
   ollama: "MIT",
   lmstudio: "闭源免费",
@@ -106,6 +107,8 @@ window.FREENAV_LICENSES = {
   agentskills: "闭源免费",
   pixzoo: "闭源免费",
   orkas: "MIT",
+  imgai: "闭源免费",
+  nolatranslator: "GPL-3.0",
   // 安全 & 隐私
   signal: "AGPL-3.0",
   protonmail: "闭源免费",

@@ -116,6 +116,7 @@ window.FREENAV_SOFTWARE = [
   { id: "persepolis", name: "Persepolis", cat: "download", desc: "Aria2 的图形前端，下载管理更直观。", url: "https://persepolisdm.github.io/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["图形化", "Aria2"] },
   { id: "downzemall", name: "DownZemAll", cat: "download", desc: "开源下载管理器，批量抓取页面里的所有链接。", url: "https://www.arrow-dl.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["批量", "抓取"] },
   { id: "cobalt", name: "Cobalt", cat: "download", desc: "开源在线媒体下载器，粘贴链接即得视频/音频，干净无广告。", url: "https://cobalt.tools/", pricing: "开源", platforms: ["Web"], tags: ["在线", "视频"] },
+  { id: "justseconds", name: "JustSeconds", cat: "download", desc: "浏览器端的大文件与文件夹传输：上传后把链接发给对方，无需双方同时在线；访客每日 5 GB、链接 7 天有效。", url: "https://justseconds.app/zh-cn", pricing: "免费", platforms: ["Web"], tags: ["文件传输", "大文件", "分享"] },
 
   // ───────── AI 工具 ─────────
   { id: "ollama", name: "Ollama", cat: "ai", desc: "本地运行大模型最简单方式，一行命令跑 Llama/Mistral。", url: "https://ollama.com/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["本地大模型", "LLM"] },
@@ -133,6 +134,8 @@ window.FREENAV_SOFTWARE = [
   { id: "agentskills", name: "Agent Skills", cat: "ai", desc: "免费 AI Agent 技能精选市场，从 63,000+ GitHub 技能中筛出约 1,000 个条目，另收 155 个开源 MCP Server。", url: "https://agent-skills.cc/", pricing: "免费", platforms: ["Web"], tags: ["Agent技能", "MCP", "目录"] },
   { id: "pixzoo", name: "PixZoo", cat: "ai", desc: "AI 图像与视频创作工作台，聚合多模型生图、图片编辑与视频生成，自带 MCP 与 OpenAPI。", url: "https://pixzoo.ai/", pricing: "免费增值", platforms: ["Web"], tags: ["AI绘画", "视频生成", "多模型"] },
   { id: "orkas", name: "Orkas", cat: "ai", desc: "开源（MIT）本地优先的桌面 AI 智能体团队：Commander 拆解目标、协调 16 个专精 Agent，可接自己的模型。", url: "https://orkas.ai/", pricing: "开源", platforms: ["Win", "Mac"], tags: ["AI智能体", "本地优先", "多智能体"] },
+  { id: "imgai", name: "ImgAI", cat: "ai", desc: "网页端 AI 图像与视频创作工具：文生图、图片编辑、视频生成，还有离线的 Video to GIF 等免费小工具。", url: "https://imgai.ai/", pricing: "免费增值", platforms: ["Web"], tags: ["AI绘画", "AI视频", "GIF"] },
+  { id: "nolatranslator", name: "Nola Translator", cat: "ai", desc: "开源的实时翻译桌面应用与浏览器扩展：视频双语字幕、双向口译、屏幕与漫画翻译，可用本地或云端模型。", url: "https://www.nolax.org/", pricing: "免费增值", platforms: ["Win"], tags: ["实时翻译", "字幕", "开源"] },
   // ───────── 国产 AI（云端 SaaS）─────────
 { id: "doubao", name: "豆包", cat: "aichina", desc: "字节跳动出品，国民级 AI 助手，聊天、写作、识图全能，免费可用。", url: "https://www.doubao.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "字节", "聊天"] },
 { id: "qwen", name: "通义千问", cat: "aichina", desc: "阿里通义系列大模型，企业办公与长文本处理强，开源权重可自部署。", url: "https://tongyi.aliyun.com/", pricing: "免费增值", platforms: ["Web", "Android", "iOS"], tags: ["综合助手", "阿里", "长文本"] },
