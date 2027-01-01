@@ -38,6 +38,7 @@ window.FREENAV_LICENSES = {
   jpegtopdf: "闭源免费",
   tsfanyi: "闭源免费",
   olenri: "闭源免费",
+  huikuan: "闭源免费",
   // 设计 & 创作
   gimp: "GPL-3.0",
   inkscape: "GPL-2.0+",

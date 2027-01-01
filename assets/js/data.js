@@ -60,6 +60,7 @@ window.FREENAV_SOFTWARE = [
   { id: "jpegtopdf", name: "JPEG to PDF", cat: "office", desc: "免费浏览器本地 JPEG→PDF 转换：无需注册与上传，可多图合一，并带压缩 / 水印 / 加密选项。", url: "https://jpegtopdf.org/", pricing: "免费", platforms: ["Web"], tags: ["PDF", "图片转换", "本地处理"] },
   { id: "tsfanyi", name: "天使翻译在线估价", cat: "office", desc: "输入字数就能估算翻译预算与工期，文件字数在浏览器本地统计；免费试算、无需注册。", url: "https://www.tsfanyi.com/quote/", pricing: "免费", platforms: ["Web"], tags: ["翻译", "估价", "预算"] },
   { id: "olenri", name: "OLENRI", cat: "office", desc: "帮你梳理思路、比较选择的决策效率应用：给出清晰报告与下一步行动；基础功能免费，Plus/Pro 可选订阅。", url: "https://olenri.com/zh/", pricing: "免费增值", platforms: ["iOS", "Android"], tags: ["决策", "效率", "笔记"] },
+  { id: "huikuan", name: "回款逾期速查器", cat: "office", desc: "免费的离线 HTML 小工具：录入最多 10 笔订单的应收、已收与到期日，算出未收、逾期金额、逾期天数与账龄。", url: "https://yanhaoliu.pocketsflow.com/6b35af5e0cf00ed072a600e0", pricing: "免费", platforms: ["Web"], tags: ["回款", "应收账款", "离线"] },
 
   // ───────── 设计创作 ─────────
   { id: "gimp", name: "GIMP", cat: "design", desc: "开源版 Photoshop，修图、绘图、图层全支持。", url: "https://www.gimp.org/", pricing: "开源", platforms: ["Win", "Mac", "Linux"], tags: ["修图", "替代PS"] },
